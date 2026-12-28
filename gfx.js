@@ -114,9 +114,10 @@ c+=(fract(sin(dot(gl_FragCoord.xy+seed,vec2(12.9898,78.233)))*43758.5453)-.5)*.0
     if (!on) { R.setRenderTarget(null); R.render(scene, cam); return; }
     cam.updateMatrixWorld(); o.car.updateMatrixWorld(true); R.shadowMap.autoUpdate = true; Noise.U.uReflOn.value = 0;
     Noise.U.uCarM.value.copy(o.car.matrixWorld); Noise.U.uEye.value.copy(cam.position).addScaledVector(cam.getWorldDirection(F), 9);
-    tick++; if (!G.lean) { if (G.ultra || fresh || !cube || tick & 1) { around(o); R.shadowMap.autoUpdate = false; } } else Noise.U.uCubeOn.value = 0;
+    tick++; if (G.lean) Noise.U.uCubeOn.value = 0; else if (fresh || !cube) around(o); // this draw hides the car, so the shadows are always made again after it
     if (o.plane && (!G.lean || o.rain)) { mirror(o.plane.n, o.plane.p, o.hide); R.shadowMap.autoUpdate = false; }
-    R.setRenderTarget(main); R.clear(); R.render(scene, cam); R.shadowMap.autoUpdate = true;
+    R.setRenderTarget(main); R.clear(); R.render(scene, cam);
+    if (!G.lean && (G.ultra || tick & 1)) { R.shadowMap.autoUpdate = false; around(o); } R.shadowMap.autoUpdate = true; // reflections for the next frame reuse this frame's shadows
     const dep = main.depthTexture, col = main.texture, u = mOut.uniforms;
     if (!G.lean) { const a = mAO.uniforms; a.dep.value = dep; a.iP.value.copy(cam.projectionMatrixInverse); a.P.value.copy(cam.projectionMatrix); a.px.value.set(2 / W0, 2 / H0); pass(mAO, ao); }
     { const th = o.night ? .55 : 1.7; let src = col, w = W0, h = H0; bloom.forEach((t, i) => { const m = i ? mDown : mBright; m.uniforms.t.value = src; m.uniforms.px.value.set(1 / w, 1 / h); if (!i) m.uniforms.th.value = th; pass(m, t); src = t.texture; w = t.width; h = t.height; u['b' + i].value = t.texture; }); u.glow.value = o.night ? .55 : .34; }

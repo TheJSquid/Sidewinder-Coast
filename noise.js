@@ -144,14 +144,15 @@ float sw=(gu.r*1.5-.45)+.3*sin(uT*2.3+ip.x*.7+ip.y*.4+hh*.5)*gu.g;transformed.x+
 
   // High graphics: matte surfaces use simple diffuse lighting plus a flat stand-in for sky light. Same look, far less math
   const MATTE = new Set(['ground', 'dirt', 'rock', 'leaf', 'plaster', 'concrete', 'plain']);
+  const order = (m, l) => { l.polygonOffset = m.polygonOffset; l.polygonOffsetFactor = m.polygonOffsetFactor; l.polygonOffsetUnits = m.polygonOffsetUnits; };
   function mid(m) {
     const fx = m.userData.fx; if (!fx || !MATTE.has(fx[0]) || !m.isMeshStandardMaterial || m.metalness > .3) return m; if (m.userData.mid) return m.userData.mid;
-    const l = new T.MeshLambertMaterial({ map: m.map, vertexColors: m.vertexColors, flatShading: m.flatShading, side: m.side, alphaTest: m.alphaTest }); l.color = m.color; hook(l, fx[0], fx[1], false, true); l.userData.high = m; m.userData.mid = l; return l;
+    const l = new T.MeshLambertMaterial({ map: m.map, vertexColors: m.vertexColors, flatShading: m.flatShading, side: m.side, alphaTest: m.alphaTest }); order(m, l); l.color = m.color; hook(l, fx[0], fx[1], false, true); l.userData.high = m; m.userData.mid = l; return l;
   }
 
   // Cheap stand-in for a world material, used by Low graphics. Shares color so weather changes reach both
   function twin(m) {
-    if (m.userData.low) return m.userData.low; const fx = m.userData.fx, sea = fx && fx[0] === 'sea', l = sea ? new T.MeshStandardMaterial({ roughness: .2, metalness: .3 }) : new T.MeshLambertMaterial({ map: m.map, vertexColors: m.vertexColors, flatShading: m.flatShading, side: m.side, emissiveMap: m.emissiveMap });
+    if (m.userData.low) return m.userData.low; const fx = m.userData.fx, sea = fx && fx[0] === 'sea', l = sea ? new T.MeshStandardMaterial({ roughness: .2, metalness: .3 }) : new T.MeshLambertMaterial({ map: m.map, vertexColors: m.vertexColors, flatShading: m.flatShading, side: m.side, emissiveMap: m.emissiveMap }); order(m, l);
     l.color = m.color; l.emissive.copy(m.emissive); l.emissiveIntensity = m.emissiveIntensity; if (fx) hook(l, fx[0], fx[1], true); l.userData.high = m; m.userData.low = l; return l;
   }
 

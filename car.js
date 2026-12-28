@@ -283,7 +283,7 @@
     }
     body.position.y = -b.ride * .01;
     const under = []; if (b.glow) { const gm = new T.Mesh(new T.PlaneGeometry(3.6, L + 1.6), new T.MeshBasicMaterial({ map: glowTex(), color: b.glow, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .8 })); gm.rotation.x = -Math.PI / 2; gm.position.y = .06; gm.renderOrder = 2; g.add(gm); under.push(gm); }
-    const sh = new T.Mesh(new T.PlaneGeometry(2.7, L + .7), new T.MeshBasicMaterial({ map: glowTex(), color: '#000', transparent: true, opacity: .62, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .045; sh.renderOrder = 1; g.add(sh); under.push(sh);
+    const sh = new T.Mesh(new T.PlaneGeometry(2.7, L + .7), new T.MeshBasicMaterial({ map: glowTex(), color: '#000', transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -40 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .045; sh.renderOrder = 1; g.add(sh); under.push(sh);
     if (HQ) CarDetail.shine(rm, 'plain');
     if (fit) for (const q of [fit.ex, fit.tl]) q[2] += bend(...q);
     return { g, body, under, wheels, swheel: fit && fit.wheel, fit, spec: sp, head: hm, tail: tm, L, wr: sp.wr, F, baseY: body.position.y,

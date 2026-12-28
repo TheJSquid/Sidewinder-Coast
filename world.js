@@ -106,7 +106,7 @@
     }
     W.grid = { H, col, HALF, CELL, N }; W.houses = [];
     const chunk = 42 * FINE, mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: tex(256, 256, (x, w, h) => { x.fillStyle = '#dcdcdc'; x.fillRect(0, 0, w, h); speck(x, w, h, 5200, .28, 110, 255); }, true) });
-    Noise.surface(mat, 'ground');
+    Noise.surface(mat, 'ground'); W.lift(mat, 2, 16);
     const g0 = new T.BufferGeometry(); g0.setAttribute('position', new T.BufferAttribute(pos, 3)); const all = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * V + i; all.push(a, a + V, a + 1, a + 1, a + V, a + V + 1); } g0.setIndex(all); g0.computeVertexNormals(); const no = g0.attributes.normal.array;
     for (let cj = 0; cj < N; cj += chunk) for (let ci = 0; ci < N; ci += chunk) {
       const w = chunk + 1, P = new Float32Array(w * w * 3), Q = new Float32Array(w * w * 3), C = new Float32Array(w * w * 3), U = new Float32Array(w * w * 2), I = []; let hi = -99;
@@ -125,18 +125,20 @@
     const nn = g.attributes.normal; if (nn.getY(0) < 0) { for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]]; g.setIndex(I); g.computeVertexNormals(); }
     return g;
   }
+  // Surfaces that lie flat on each other get a fixed depth order, so neither can flicker through at any distance
+  const lift = W.lift = (m, f, u) => { m.polygonOffset = true; m.polygonOffsetFactor = f; m.polygonOffsetUnits = u; return m; };
   let roadMats = [];
   function roadMesh(scene) {
     const asphalt = (x, w, h) => { const q = w / 512; x.fillStyle = '#5d5e60'; x.fillRect(0, 0, w, h); speck(x, w, h, 9000 * q * q, .16, 30, 170); for (const p of [.19, .34, .66, .81]) { const g = x.createLinearGradient(w * p - 34 * q, 0, w * p + 34 * q, 0); g.addColorStop(0, 'rgba(16,16,18,0)'); g.addColorStop(.5, 'rgba(16,16,18,.16)'); g.addColorStop(1, 'rgba(16,16,18,0)'); x.fillStyle = g; x.fillRect(w * p - 34 * q, 0, 68 * q, h); } };
     const rt = tex(1024, 1024, (x, w, h) => { asphalt(x, w, h); const worn = (c, X, Y, W2, H2) => { x.fillStyle = c; x.fillRect(X, Y, W2, H2); for (let i = 0; i < H2 * .9; i++) { x.fillStyle = `rgba(${88 + Math.random() * 12},${88 + Math.random() * 12},${90 + Math.random() * 12},.32)`; x.fillRect(X + Math.random() * W2, Y + Math.random() * H2, 1 + Math.random() * 3, 1 + Math.random() * 4); } }; worn('#c9c7be', w * .035, 0, 11, h); worn('#c9c7be', w * .965 - 11, 0, 11, h); worn('#c79a34', w / 2 - 14, 0, 9, h); worn('#c79a34', w / 2 + 5, 0, 9, h * .45); }, true);
-    const mat = new T.MeshStandardMaterial({ map: rt, roughness: .92, metalness: 0 }), verge = new T.MeshStandardMaterial({ color: '#a8925f', roughness: 1 }); roadMats = [mat]; Noise.surface(mat, 'asphalt'); Noise.surface(verge, 'dirt');
+    const mat = new T.MeshStandardMaterial({ map: rt, roughness: .92, metalness: 0 }), verge = new T.MeshStandardMaterial({ color: '#a8925f', roughness: 1 }); roadMats = [mat]; Noise.surface(mat, 'asphalt'); Noise.surface(verge, 'dirt'); lift(mat, -1, -8); lift(verge, 1, 8);
     W.roads.forEach((r, ri) => {
       const parts = 14, len = r.closed ? r.n : r.n - 1; for (let q = 0; q < parts; q++) { const a = Math.floor(len * q / parts), b = Math.floor(len * (q + 1) / parts); if (b - a < 2) continue;
-        const g = strip(r, [[HW, y => y, 0], [0, y => y + .02, .5], [-HW, y => y, 1]], a, b), m = new T.Mesh(g, mat); m.layers.set(1); m.receiveShadow = true; scene.add(m);
+        const g = strip(r, [[HW, y => y - ri * .012, 0], [0, y => y + .02 - ri * .012, .5], [-HW, y => y - ri * .012, 1]], a, b), m = new T.Mesh(g, mat); m.layers.set(1); m.receiveShadow = true; scene.add(m);
         for (const s of [1, -1]) { const e = strip(r, [[s * (HW - .05), y => y - .03 - ri * .02, 0], [s * (HW + VERGE + 1.5), (y, x, z) => gridH(x, z) - .1, 1]], a, b), v = new T.Mesh(e, verge); v.receiveShadow = true; scene.add(v); } }
     });
     const pg = new T.CircleGeometry(PLAZA.r + 3, 64); pg.rotateX(-Math.PI / 2); const pt = tex(1024, 1024, (x, w, h) => { asphalt(x, w, h); x.fillStyle = '#5b5e62'; x.fillRect(0, 0, w, h); speck(x, w, h, 26000, .2, 30, 180); x.lineWidth = 6; x.strokeStyle = '#eceae0'; for (const r of [470, 300, 110]) { x.setLineDash(r === 300 ? [40, 30] : []); x.beginPath(); x.arc(512, 512, r, 0, 7); x.stroke(); } x.strokeStyle = 'rgba(15,15,17,.35)'; x.lineWidth = 9; x.setLineDash([]); for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(512 + (Math.random() - .5) * 520, 512 + (Math.random() - .5) * 520, 50 + Math.random() * 130, Math.random() * 6, Math.random() * 6 + 2); x.stroke(); } });
-    const pm = new T.MeshStandardMaterial({ map: pt, roughness: .92 }); roadMats.push(pm); Noise.surface(pm, 'asphalt'); const p = new T.Mesh(pg, pm); p.layers.set(1); p.position.set(PLAZA.x, PLAZA.y + .015, PLAZA.z); p.receiveShadow = true; scene.add(p);
+    const pm = new T.MeshStandardMaterial({ map: pt, roughness: .92 }); roadMats.push(pm); lift(pm, -2, -16); Noise.surface(pm, 'asphalt'); const p = new T.Mesh(pg, pm); p.layers.set(1); p.position.set(PLAZA.x, PLAZA.y + .015, PLAZA.z); p.receiveShadow = true; scene.add(p);
   }
 
   // ---- scenery ----
@@ -212,8 +214,8 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
 
   // ---- High graphics town: framed windows, shopfronts, balconies, cornices, rooftop units ----
   function town(scene, blocks, unit) {
-    const g = W.townHi = new T.Group(), M = o => Noise.surface(new T.MeshStandardMaterial(o), 'plaster'), wallM = M({ roughness: .9 }), trimM = M({ vertexColors: true, roughness: .75 }), metal = Noise.surface(new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .5 }), 'plain'); g.visible = false; scene.add(g);
-    const glass = lit => new T.MeshStandardMaterial({ color: '#0d161b', roughness: .06, metalness: .4, envMapIntensity: 1.4, emissive: lit || '#000', emissiveIntensity: 0 }), dark = glass(), warm = glass('#ffc27a'), cool = glass('#ffe9c9'), shop = glass('#ffd9a0'); W.townLit = [[warm, .9], [cool, .6], [shop, .62]];
+    const g = W.townHi = new T.Group(), M = o => Noise.surface(new T.MeshStandardMaterial(o), 'plaster'), wallM = M({ roughness: .9 }), trimM = M({ vertexColors: true, roughness: .75 }), frameM = lift(M({ vertexColors: true, roughness: .75 }), -2, -20), metal = Noise.surface(new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .5 }), 'plain'); g.visible = false; scene.add(g);
+    const glass = lit => new T.MeshStandardMaterial({ color: '#0d161b', roughness: .06, metalness: .4, envMapIntensity: 1.4, emissive: lit || '#000', emissiveIntensity: 0 }), dark = glass(), warm = glass('#ffc27a'), cool = glass('#ffe9c9'), shop = glass('#ffd9a0'); for (const q of [dark, warm, cool, shop]) lift(q, -1, -10); lift(metal, -1, -14); W.townLit = [[warm, .9], [cool, .6], [shop, .62]];
     const win = merge([[box(1.5, .1, .2, 0, 1.02, .06), '#e9e5da'], [box(1.7, .12, .34, 0, -1.02, .12), '#d9d4c7'], [box(.1, 2, .16, -.73, 0, .05), '#e9e5da'], [box(.1, 2, .16, .73, 0, .05), '#e9e5da'], [box(.05, 1.95, .09, 0, 0, .01), '#3a3f42'], [box(1.4, .05, .09, 0, .25, .01), '#3a3f42']]), pane = box(1.42, 1.96, .04, 0, 0, 0);
     const shopF = merge([[box(6.4, .28, .5, 0, 3.05, .15), '#2a2f33'], [box(.14, 2.9, .22, -3.15, 1.5, .06), '#2a2f33'], [box(.14, 2.9, .22, 3.15, 1.5, .06), '#2a2f33'], [box(.08, 2.9, .14, -1.05, 1.5, .03), '#2a2f33'], [box(.08, 2.9, .14, 1.05, 1.5, .03), '#2a2f33'], [box(6.3, .35, .24, 0, .2, .05), '#5b5148'], [box(.05, .5, .1, .85, 1.35, .14), '#c9ccce']]), shopG = box(6.2, 2.6, .04, 0, 1.6, .03);
     const awnG = new T.BoxGeometry(6.6, .06, 1.5, 12, 1, 1); { const p = awnG.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { p.setY(i, p.getY(i) + 3.35 - (p.getZ(i) + .75) * .34); p.setZ(i, p.getZ(i) + .8); } awnG.computeVertexNormals(); const f = awnG.toNonIndexed(), q = f.attributes.position; const cc = new Float32Array(q.count * 3); for (let i = 0; i < q.count; i += 3) { const mx = (q.getX(i) + q.getX(i + 1) + q.getX(i + 2)) / 3, v = Math.floor((mx + 3.3) / .55) % 2 ? 1 : .32; for (let e = 0; e < 3; e++) cc.set([v === 1 ? 1 : 1, v === 1 ? 1 : 1, v === 1 ? 1 : 1].map(k => k * (v === 1 ? .9 : .42)), (i + e) * 3); } f.setAttribute('color', new T.BufferAttribute(cc, 3)); awnG.copy(f); }
@@ -231,7 +233,7 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
         for (let c = 0; c < 5; c++) { const lx = -5.8 + c * 2.9; put(at(lx * fz, y, 6.53 * fz, rf)); put(at(lx * fz, y, -6.53 * fz, rf + Math.PI)); } for (let c = 0; c < 4; c++) { const lz = -4.6 + c * 3.07; put(at(7.53, y, lz, Math.PI / 2)); put(at(-7.53, y, lz, -Math.PI / 2)); }
         if (b.q > .35) for (const c of [-1, 1]) if ((fl + c + b.f) % 2 || b.q > .75) L.balc.push(at(c * 4.35 * fz, y, 6.5 * fz, rf)); }
     }
-    const I = (geo, mat, l, sh = true) => l.length && instances(g, geo, mat, l, 260, sh); I(unit, wallM, L.wall); I(roofB, trimM, L.roof); I(belt, trimM, L.belt, false); I(plinth, trimM, L.plinth, false); I(win, trimM, L.win, false); I(pane, dark, L.dark, false); I(pane, warm, L.warm, false); I(pane, cool, L.cool, false); I(shopF, metal, L.shopF, false); I(shopG, shop, L.shopG, false); I(awnG, trimM, L.awn); I(balc, metal, L.balc); I(ac, metal, L.ac);
+    const I = (geo, mat, l, sh = true) => l.length && instances(g, geo, mat, l, 260, sh); I(unit, wallM, L.wall); I(roofB, trimM, L.roof); I(belt, trimM, L.belt, false); I(plinth, trimM, L.plinth, false); I(win, frameM, L.win, false); I(pane, dark, L.dark, false); I(pane, warm, L.warm, false); I(pane, cool, L.cool, false); I(shopF, metal, L.shopF, false); I(shopG, shop, L.shopG, false); I(awnG, trimM, L.awn); I(balc, metal, L.balc); I(ac, metal, L.ac);
   }
   // Raised pavement with a kerb on both sides of the town road
   const walk = p => p && p.r === W.main && W.town && W.town(p.i) && !W.gapAt(p.i);
@@ -263,7 +265,7 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
     add('Kicker East', PLAZA.x - 36, PLAZA.z - 32, Math.PI / 2, 2.3, [20, 34, 46]); add('Kicker West', PLAZA.x + 36, PLAZA.z + 32, -Math.PI / 2, 2.3, [20, 34, 46]);
     add('Leviathan Leap', ST.x - ST.L, ST.z, -Math.PI / 2, ST.h, [170, 280, 420], { mega: true, len: ST.ramp, w: 17.6 });
     const g = W.rampGroup = new T.Group(), t = tex(256, 512, (x, w, h) => { x.fillStyle = '#ff4b2e'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fff6e6'; x.lineWidth = 34; for (let i = 0; i < 4; i++) { const y = 90 + i * 128; x.beginPath(); x.moveTo(30, y + 40); x.lineTo(128, y - 40); x.lineTo(226, y + 40); x.stroke(); } x.fillStyle = '#0e3038'; x.fillRect(0, 0, 12, h); x.fillRect(w - 12, 0, 12, h); }, true), top = new T.MeshStandardMaterial({ map: t, roughness: .75, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .12, side: T.DoubleSide }), side = new T.MeshStandardMaterial({ color: '#0e3038', roughness: .8, side: T.DoubleSide });
-    for (const r of RAMPS) {
+    lift(top, -3, -24); for (const r of RAMPS) {
       const N = r.mega ? 40 : 14, P = [], U = [], I = [], Q = [], J = [];
       for (let i = 0; i <= N; i++) { const f = r.len * i / N; for (const s of [1, -1]) { const l = s * r.w / 2, x = r.x + r.s * f + r.k * l, z = r.z + r.k * f - r.s * l, b = ground(x, z).y, y = b + rise(r, f) + .03; P.push(x, y, z); U.push(s > 0 ? 0 : 1, i / N * (r.mega ? 3 : 1)); Q.push(x, y - .01, z, x, b - .3, z); } if (i < N) { const a = i * 2, c = i * 4; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); J.push(c, c + 1, c + 4, c + 1, c + 5, c + 4, c + 2, c + 6, c + 3, c + 3, c + 6, c + 7); } else { const c = i * 4; J.push(c, c + 1, c + 2, c + 1, c + 3, c + 2); } }
       for (const [p, u, ix, mt] of [[P, U, I, top], [Q, null, J, side]]) { const e = new T.BufferGeometry(); e.setAttribute('position', new T.Float32BufferAttribute(p, 3)); if (u) e.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); e.setIndex(ix); e.computeVertexNormals(); const q = new T.Mesh(e, mt); q.castShadow = q.receiveShadow = true; g.add(q); }
@@ -272,15 +274,15 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
   }
   function causeway(scene) {
     const deckT = tex(512, 512, (x, w, h) => { x.fillStyle = '#5b5e63'; x.fillRect(0, 0, w, h); speck(x, w, h, 9000, .2, 30, 170); x.fillStyle = 'rgba(20,20,22,.14)'; for (const p of [.12, .22, .45, .55, .78, .88]) x.fillRect(w * p - 14, 0, 28, h); x.fillStyle = '#ff4b2e'; x.fillRect(4, 0, 12, h); x.fillRect(w - 16, 0, 12, h); x.fillStyle = '#eceae0'; for (const p of [1 / 3, 2 / 3]) x.fillRect(w * p - 5, 0, 10, h * .42); }, true);
-    const deck = new T.MeshStandardMaterial({ map: deckT, roughness: .9 }), conc = Noise.surface(new T.MeshStandardMaterial({ vertexColors: true, roughness: .85 }), 'concrete'); roadMats.push(deck); Noise.surface(deck, 'asphalt');
+    const deck = new T.MeshStandardMaterial({ map: deckT, roughness: .9 }), conc = Noise.surface(new T.MeshStandardMaterial({ vertexColors: true, roughness: .85 }), 'concrete'); roadMats.push(deck); lift(deck, -1, -8); lift(conc, 1, 8); Noise.surface(deck, 'asphalt');
     const X = f => ST.x - f, Z = ST.z, hw = ST.hw;
     const run = (a, b) => { // one chunk of deck, walls, pillars
       const n = Math.max(1, Math.round((b - a) / (a < 200 ? 6 : 50))), P = [], U = [], I = []; for (let i = 0; i <= n; i++) { const f = a + (b - a) * i / n; for (const s of [1, -1]) { P.push(X(f), ST.y(f), Z - s * hw); U.push(s > 0 ? 0 : 1, f / 16); } if (i < n) { const q = i * 2; I.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); if (g.attributes.normal.getY(0) < 0) { for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]]; g.setIndex(I); g.computeVertexNormals(); }
       const m = new T.Mesh(g, deck); m.layers.set(1); m.receiveShadow = true; scene.add(m);
       const parts = []; for (let i = 0; i < n; i++) { const f0 = a + (b - a) * i / n, f1 = a + (b - a) * (i + 1) / n, l = f1 - f0, y = ST.y((f0 + f1) / 2), t = Math.atan2(ST.y(f1) - ST.y(f0), l), cx = X((f0 + f1) / 2); if (f1 < 16) continue;
-        for (const s of [1, -1]) { parts.push([box(l + .1, .85, .4, cx, y + .4, Z - s * (hw + .25), 0, 0, -t), '#d9dcd8'], [box(l + .1, .14, .44, cx, y + .9, Z - s * (hw + .25), 0, 0, -t), Math.round(f0 / 50) % 2 ? '#ff4b2e' : '#fff6e6']); }
-        if (f0 > 110) parts.push([box(l + .1, 1.5, hw * 2 + .9, cx, y - .82, Z), '#a9b0ae']); }
+        for (const s of [1, -1]) { parts.push([box(l + .02, .85, .4, cx, y + .4, Z - s * (hw + .25), 0, 0, -t), '#d9dcd8'], [box(l, .14, .5, cx, y + .9, Z - s * (hw + .25), 0, 0, -t), Math.round(f0 / 50) % 2 ? '#ff4b2e' : '#fff6e6']); }
+        if (f0 > 110) parts.push([box(l + .02, 1.5, hw * 2 + .7, cx, y - .82, Z), '#a9b0ae']); }
       for (let f = Math.ceil(a / 50) * 50; f < b; f += 50) if (f > 150) parts.push([box(2.2, 20, 12, X(f), ST.Y - 11.5, Z), '#8f9896']);
       if (parts.length) { const w = new T.Mesh(merge(parts), conc); w.receiveShadow = true; scene.add(w); }
     };
