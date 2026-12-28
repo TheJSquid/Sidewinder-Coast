@@ -6,19 +6,34 @@
   const CARS = {
     kestrel: { name: 'Kestrel GT', kind: 'Lightweight coupe', price: 0, mass: 1240, kw: 190, grip: 1.02, top: 66, drive: 'RWD', wb: 2.58, front: .53,
       L: 4.42, W: .89, wr: .33, zf: 1.33, bot: .19, deck: [[0,.82],[.03,.9],[.2,.93],[.4,.87],[.62,.83],[.72,.8],[.82,.77],[.92,.67],[1,.5]],
-      cabin: [[.08,.9],[.27,1.17],[.38,1.23],[.48,1.22],[.7,.8]], cw: .75, tw: .53, pillar: .33, lamp: 'slim', tail: 'round', paint: '#ff4b2e' },
+      cabin: [[.08,.9],[.27,1.17],[.38,1.23],[.48,1.22],[.7,.8]], cw: .75, tw: .53, pillar: .33, lamp: 'slim', tail: 'round', paint: '#ff4b2e', nose: 'wide', crease: .9, extra: ['lip'] },
     pico: { name: 'Pico R', kind: 'Hot hatch', price: 8000, mass: 1120, kw: 170, grip: 1.05, top: 62, drive: 'AWD', wb: 2.48, front: .6,
       L: 3.9, W: .87, wr: .32, zf: 1.2, bot: .2, deck: [[0,.84],[.03,.93],[.4,.92],[.68,.89],[.82,.82],[.94,.71],[1,.56]],
-      cabin: [[.015,.92],[.07,1.34],[.3,1.44],[.5,1.41],[.77,.87]], cw: .77, tw: .59, pillar: .3, lamp: 'round', tail: 'tall', paint: '#f2c21a' },
+      cabin: [[.015,.92],[.07,1.34],[.3,1.44],[.5,1.41],[.77,.87]], cw: .77, tw: .59, pillar: .3, lamp: 'round', tail: 'tall', paint: '#f2c21a', nose: 'wide', crease: .8, extra: ['lip'] },
     bulwark: { name: 'Bulwark 70', kind: 'V8 muscle', price: 16000, mass: 1560, kw: 300, grip: .99, top: 73, drive: 'RWD', wb: 2.78, front: .55,
       L: 4.8, W: .95, wr: .35, zf: 1.48, bot: .22, deck: [[0,.86],[.02,.95],[.25,.97],[.6,.92],[.8,.88],[.94,.83],[1,.72]],
-      cabin: [[.18,.94],[.36,1.27],[.47,1.33],[.55,1.31],[.67,.93]], cw: .79, tw: .6, pillar: .37, lamp: 'quad', tail: 'bar', paint: '#1f6f5c' },
+      cabin: [[.18,.94],[.36,1.27],[.47,1.33],[.55,1.31],[.67,.93]], cw: .79, tw: .6, pillar: .37, lamp: 'quad', tail: 'bar', paint: '#1f6f5c', nose: 'slot', crease: 1.4 },
     mule: { name: 'Mule Sport', kind: 'Drift pickup', price: 22000, mass: 1680, kw: 335, grip: 1.0, top: 70, drive: 'RWD', wb: 3.0, front: .57,
       L: 5.0, W: .96, wr: .37, zf: 1.55, bot: .27, deck: [[0,1.0],[.015,1.04],[.4,1.04],[.65,1.01],[.85,.96],[.95,.88],[1,.76]],
-      cabin: [[.345,1.02],[.37,1.5],[.45,1.56],[.55,1.54],[.68,1.0]], cw: .83, tw: .66, pillar: .47, lamp: 'quad', tail: 'tall', paint: '#e9e4d6', bed: true },
+      cabin: [[.345,1.02],[.37,1.5],[.45,1.56],[.55,1.54],[.68,1.0]], cw: .83, tw: .66, pillar: .47, lamp: 'quad', tail: 'tall', paint: '#e9e4d6', bed: true, nose: 'block', crease: 1.1 },
     vanta: { name: 'Vanta S', kind: 'Mid-engine supercar', price: 48000, mass: 1350, kw: 440, grip: 1.2, top: 93, drive: 'AWD', wb: 2.66, front: .43,
       L: 4.52, W: .98, wr: .35, zf: 1.36, bot: .14, deck: [[0,.82],[.03,.9],[.2,.95],[.38,.9],[.58,.84],[.7,.82],[.82,.8],[.91,.68],[1,.46]],
-      cabin: [[.1,.9],[.34,1.08],[.48,1.14],[.56,1.12],[.8,.8]], cw: .72, tw: .5, pillar: .4, lamp: 'slim', tail: 'bar', paint: '#2457d6' }
+      cabin: [[.1,.9],[.34,1.08],[.48,1.14],[.56,1.12],[.8,.8]], cw: .72, tw: .5, pillar: .4, lamp: 'slim', tail: 'bar', paint: '#2457d6', nose: 'duct', crease: .7, extra: ['louvre'] },
+    hayate: { name: 'Hayate 26', kind: 'Drift coupe', price: 12000, mass: 1260, kw: 235, grip: 1.03, top: 68, drive: 'RWD', wb: 2.6, front: .54,
+      L: 4.46, W: .87, wr: .325, zf: 1.36, bot: .18, deck: [[0,.88],[.02,.97],[.24,.985],[.5,.94],[.64,.9],[.82,.865],[.95,.79],[1,.64]],
+      cabin: [[.19,.97],[.3,1.27],[.41,1.34],[.53,1.32],[.69,.9]], cw: .74, tw: .56, pillar: .37, lamp: 'box', tail: 'round', paint: '#f4f3ee', nose: 'bars', crease: 1.25 },
+    nordfell: { name: 'Nordfell Estate', kind: 'Rally wagon', price: 14000, mass: 1470, kw: 225, grip: 1.07, top: 67, drive: 'AWD', wb: 2.72, front: .57,
+      L: 4.76, W: .91, wr: .34, zf: 1.42, bot: .21, deck: [[0,.9],[.015,1.0],[.4,.99],[.66,.94],[.82,.88],[.95,.79],[1,.64]],
+      cabin: [[.012,.99],[.055,1.35],[.3,1.47],[.52,1.44],[.72,.94]], cw: .79, tw: .61, pillar: .44, pillar2: .24, doors: 4, lamp: 'box', tail: 'tall', paint: '#38b6d8', nose: 'bars', crease: 1, extra: ['rails', 'lip'] },
+    ridgeback: { name: 'Ridgeback 4x4', kind: 'Off-road SUV', price: 26000, mass: 1920, kw: 300, grip: .97, top: 62, drive: 'AWD', wb: 2.72, front: .54,
+      L: 4.5, W: .97, wr: .42, zf: 1.4, bot: .36, deck: [[0,1.12],[.012,1.2],[.4,1.2],[.66,1.18],[.86,1.14],[.965,1.07],[1,.93]],
+      cabin: [[.012,1.19],[.035,1.72],[.3,1.82],[.53,1.8],[.645,1.19]], cw: .86, tw: .74, pillar: .43, pillar2: .23, doors: 4, lamp: 'round', tail: 'tall', paint: '#c98a2b', nose: 'block', crease: .8, extra: ['rack', 'spare', 'bull', 'snorkel'] },
+    cinder: { name: 'Cinder RS', kind: 'Super sedan', price: 34000, mass: 1690, kw: 410, grip: 1.1, top: 84, drive: 'AWD', wb: 2.86, front: .54,
+      L: 4.88, W: .95, wr: .36, zf: 1.48, bot: .18, deck: [[0,.92],[.02,1.01],[.18,1.03],[.45,.98],[.7,.93],[.84,.88],[.94,.77],[1,.6]],
+      cabin: [[.09,1.01],[.25,1.34],[.4,1.43],[.53,1.4],[.725,.94]], cw: .81, tw: .6, pillar: .435, pillar2: .235, doors: 4, lamp: 'slim', tail: 'bar', paint: '#7a1020', nose: 'twin', crease: 1.3, extra: ['lip'] },
+    aether: { name: 'Aether LM', kind: 'Le Mans hypercar', price: 95000, mass: 1190, kw: 600, grip: 1.32, top: 100, drive: 'RWD', wb: 2.8, front: .44,
+      L: 4.74, W: 1.0, wr: .355, zf: 1.44, bot: .1, deck: [[0,.76],[.03,.86],[.2,.93],[.36,.9],[.54,.83],[.66,.77],[.8,.76],[.91,.62],[1,.38]],
+      cabin: [[.15,.9],[.34,1.03],[.5,1.09],[.6,1.06],[.82,.77]], cw: .66, tw: .44, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#ff8a1f', nose: 'duct', crease: 1.1, extra: ['fin', 'louvre', 'canards'] }
   };
 
   const PARTS = {
@@ -61,7 +76,7 @@
     const flare = [.025, .055, .13][kit];
     const ga = (z, c, s) => Math.exp(-(((z - c) / s) ** 2)), c1 = (sp.cabin[sp.cabin.length - 1][0] - .5) * L;
     return {
-      fen: z => .042 * ga(z, zf, .5) + .036 * ga(z, zr, .55), scoop: z => .034 * ga(z, (zf + zr) / 2 - .1, sp.wb * .3), bulge: z => z > c1 - .1 ? .02 * clamp((z - c1 + .1) / .3, 0, 1) * clamp((L / 2 - .1 - z) / .4, 0, 1) : 0,
+      fen: z => .042 * ga(z, zf, .5) + .036 * ga(z, zr, .55), mid: z => clamp(1.25 - Math.abs(z - (zf + zr) / 2) / (sp.wb * .5 - R * .55), 0, 1), run: z => clamp((L / 2 - .12 - Math.abs(z)) / .5, 0, 1), scoop: z => .034 * ga(z, (zf + zr) / 2 - .1, sp.wb * .3), bulge: z => z > c1 - .1 ? .02 * clamp((z - c1 + .1) / .3, 0, 1) * clamp((L / 2 - .1 - z) / .4, 0, 1) : 0,
       zf, zr, R, bot: sp.bot - [0, .035, .045][kit],
       deck: z => curve(sp.deck, z / L + .5, .012) - edge(z) * .035,
       wid: z => {
@@ -95,15 +110,16 @@
       const w = S.wid(z), top = S.deck(z), t = z / L + .5;
       let bot = S.bot + (z > 0 ? (hq ? .05 : .14) : .14) * Math.pow(Math.abs(t * 2 - 1), 9);
       for (const c of [S.zf, S.zr]) { const d = Math.abs(z - c); if (d < S.R) bot = Math.max(bot, sp.wr + Math.sqrt(S.R * S.R - d * d)); }
-      const sh = top - .1, half = [];
+      const sh = top - .1, half = [], cr = (sp.crease || 1) * S.mid(z), run = (sp.crease || 1) * S.run(z), rec = S.scoop(z) + .02 * cr;
       const f = q => bot + (sh - bot) * q;
-      half.push([w * .965, bot], [w * .985, f(.1)], [w * (1 - .012 - S.scoop(z)), f(.4)], [w * (1 - .006 - S.scoop(z) * .45), f(.64)], [w * 1.002, f(.76)], [w * .978, f(.88)], [w * .94, sh + .05 + S.fen(z) * .7], [w * .9, top - .012 + S.fen(z)], [w * .82, top + S.fen(z) * .8], [w * .6, top + .016], [w * .3, top + .02 + S.bulge(z)], [0, top + .024 + S.bulge(z) * .55]);
+      // sill, lower ridge, hollowed door, then a crisp shoulder line with a step above it
+      half.push([w * .955, bot], [w * (.985 + .006 * cr), f(.07)], [w * (.992 + .012 * cr), f(.17)], [w * (.99 + .008 * cr), f(.2)], [w * (.988 - rec * .75), f(.27)], [w * (.988 - rec), f(.42)], [w * (.992 - rec * .55), f(.6)], [w * (1 + .006 * run), f(.735)], [w * (1.002 + .009 * run), f(.752)], [w * (1 - .004 * run), f(.768)], [w * (.985 - .008 * run), f(.86)], [w * (.968 - .003 * run), f(.95)], [w * .94, sh + .05 + S.fen(z) * .7], [w * .9, top - .012 + S.fen(z)], [w * .82, top + S.fen(z) * .8], [w * .6, top + .016], [w * .3, top + .02 + S.bulge(z)], [0, top + .024 + S.bulge(z) * .55]);
       const pts = half.concat(half.slice(0, -1).reverse().map(([x, y]) => [-x, y]));
       return { z, pts, top, w };
     });
     const uvOf = (x, y, r) => [r.z / L + .5, .5 - Math.sign(x) * (Math.abs(x) + Math.max(0, r.top - y)) / VS];
     const zc = t => (t - .5) * L, ho = zc(Math.max(sp.cabin[0][0] + .03, sp.pillar - .13)), hc = zc(sp.cabin[sp.cabin.length - 1][0]) - .34, m1 = rings[0].pts.length - 2;
-    const g = loft(rings, uvOf, (i, j) => hq && rings[i].z > ho && rings[i + 1].z < hc && Math.min(j, m1 - j) >= 9 ? -1 : 0); // opening for the interior
+    const g = loft(rings, uvOf, (i, j) => hq && rings[i].z > ho && rings[i + 1].z < hc && Math.min(j, m1 - j) >= 15 ? -1 : 0); // opening for the interior
     // nose and tail caps
     const caps = [0, rings.length - 1].map(i => {
       const r = rings[i], sh = new T.Shape(r.pts.map(([x, y]) => new T.Vector2(x, y))), c = new T.ShapeGeometry(sh);
@@ -127,7 +143,7 @@
     return loft(rings, (x, y, r) => [r.z / L + .5, .5 - x / VS], (i, j) => {
       const k = Math.min(j, m - 1 - j), r = rings[i];
       if (k < 2) return 0;
-      if (k === 2) return r.h - r.d < .1 || Math.abs(r.t - sp.pillar) < .013 ? 0 : 1;
+      if (k === 2) return r.h - r.d < .1 || Math.abs(r.t - sp.pillar) < .013 || sp.pillar2 && Math.abs(r.t - sp.pillar2) < .014 ? 0 : 1;
       if (k < 5) return 0;
       return slope(i) > .24 && Math.min(i, N - i) > 0 ? 1 : 0;
     });
@@ -156,7 +172,7 @@
     // panel gaps
     x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = .014;
     const cz = t => t * L, d1 = cz(sp.cabin[sp.cabin.length - 1][0]) - .32, d0 = cz(sp.pillar) - .06, nose = L * .965, scut = cz(sp.cabin[sp.cabin.length - 1][0]) + .06, tail = cz(sp.cabin[0][0]) - .03;
-    sides(() => { x.beginPath(); x.moveTo(d1, .9); x.lineTo(d1 + .03, 1.45); x.lineTo(d0 + .12, 1.48); x.lineTo(d0, 1.2); x.lineTo(d0, .9); x.moveTo(scut, .72); x.lineTo(nose - .1, .6); x.lineTo(nose, .45); x.lineTo(nose, 0); x.moveTo(.1, 0); x.lineTo(.1, .66); x.lineTo(Math.max(tail, .16), .68); x.stroke();
+    sides(() => { x.beginPath(); x.moveTo(d1, .9); x.lineTo(d1 + .03, 1.45); x.lineTo(d0 + .12, 1.48); x.lineTo(d0, 1.2); x.lineTo(d0, .9); x.moveTo(scut, .72); x.lineTo(nose - .1, .6); x.lineTo(nose, .45); x.lineTo(nose, 0); x.moveTo(.1, 0); x.lineTo(.1, .66); x.lineTo(Math.max(tail, .16), .68); if (sp.doors) { const e = d0 - .02, r = (sp.zf - sp.wb) + L / 2 + sp.wr * 1.2; x.moveTo(e, .9); x.lineTo(r - .18, .9); x.lineTo(r - .12, 1.12); x.lineTo(r + .12, 1.42); x.lineTo(e + .1, 1.48); } x.stroke();
       x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(d0 + .07, 1.0, .19, .035); });
     if (b.hood === 'carbon' || b.hood === 'vent') {
       if (b.hood === 'carbon') { x.fillStyle = '#17191b'; sides(() => poly([[scut, 0], [scut, .72], [nose - .1, .6], [nose, .45], [nose, 0]])); }
@@ -261,6 +277,9 @@
     if (fit) { head.push(...fit.head); tail.push(...fit.tail); if (fit.amber.length) add(merge(fit.amber), new T.MeshStandardMaterial({ color: '#c96a08', emissive: '#ff8a10', emissiveIntensity: .5, roughness: .3 }), false); }
     else for (const s of [1, -1]) {
       if (sp.lamp === 'slim') head.push([box(.36, .06, .06, s * wf * .72, hf - .1, F - .012, 0, 0, s * .16)], [box(.05, .13, .05, s * wf * .5, hf - .13, F - .01)]);
+      if (sp.lamp === 'box') head.push([box(.34, .12, .05, s * wf * .72, hf - .13, F)]);
+      if (sp.lamp === 'blade') head.push([box(.4, .03, .06, s * wf * .66, hf - .04, F - .02, 0, 0, s * .22)]);
+      if (sp.tail === 'blade') tail.push([box(wb * .9, .03, .05, s * wb * .45, hb - .12, -F)]);
       if (sp.lamp === 'round') head.push(round(.1, s * wf * .72, hf - .12, F));
       if (sp.lamp === 'quad') head.push(round(.066, s * wf * .76, hf - .13, F + .012), round(.066, s * wf * .56, hf - .13, F + .012));
       if (sp.tail === 'round') tail.push(round(.075, s * wb * .74, hb - .15, -F), round(.062, s * wb * .5, hb - .15, -F));
