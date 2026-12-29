@@ -6,7 +6,7 @@
   const PL = Planes.PLANES;
   // ---- save ----
   const KEY = 'sidewinder-coast-1';
-  const fresh = () => ({ cr: 6000, car: 'kestrel', owned: ['kestrel'], builds: {}, time: 'golden', rain: false, best: {}, planes: { sel: 'gull', owned: ['gull'], b: {} }, opt: { line: true, inv: true, roll: 'level', sensC: 1, sensP: 1, lefty: false, shake: 1, fov: 0, kmh: false, assist: 1, auto: false, sound: true, traffic: true, diff: 1, gfx: '', grade: 'natural', blur: true, res: 'high', v: 0 } });
+  const fresh = () => ({ cr: 6000, car: 'kestrel', owned: ['kestrel'], builds: {}, time: 'golden', rain: false, best: {}, planes: { sel: 'gull', owned: ['gull'], b: {} }, opt: { line: true, inv: true, roll: 'level', sensC: 1, sensP: 1, lefty: false, rswap: false, shake: 1, fov: 0, kmh: false, assist: 1, auto: false, sound: true, traffic: true, diff: 1, gfx: '', grade: 'natural', blur: true, res: 'high', v: 0 } });
   let save = fresh();
   const adopt = d => { if (!d || !Array.isArray(d.owned)) return; const f = fresh(); save = { ...f, ...d, opt: { ...f.opt, ...d.opt }, best: { ...d.best }, builds: { ...d.builds }, planes: { ...f.planes, ...d.planes } }; save.planes.owned = (save.planes.owned || []).filter(k => PL[k]); if (!save.planes.owned.includes('gull')) save.planes.owned.push('gull'); if (!save.planes.owned.includes(save.planes.sel)) save.planes.sel = 'gull'; save.owned = save.owned.filter(k => CARS[k]); if (!save.owned.includes('kestrel')) save.owned.push('kestrel'); if (!save.owned.includes(save.car)) save.car = 'kestrel'; };
   try { adopt(JSON.parse(localStorage.getItem(KEY))); } catch (e) { }
@@ -157,7 +157,7 @@
   addEventListener('keydown', e => { if (/^(text|color)$/.test(e.target.type)) return; const k = e.key.toLowerCase(); if (!e.repeat) { if (k === 'c') camMode = (camMode + 1) % 3, snapCam = true; if (k === 'escape' || k === 'p') (mode === 'drive') && !race?.done && (paused || online && !$('sheet').hidden ? resume() : pause()); if (k === 't' && mode === 'drive') reset(); } keys[k] = 1; if (mode === 'drive' && !paused && /^(arrow|\s)/.test(k)) e.preventDefault(); if (/^(arrow|[wasd ])/.test(k) && touch && !coarse) setTouch(false); });
   addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
   document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'drive' && !paused && !race?.done && !online) pause(); sound(); });
-  function setTouch(v) { touch = v; $('hud').classList.toggle('touch', v); $('hud').classList.toggle('lefty', !!save.opt.lefty); }
+  function setTouch(v) { touch = v; $('hud').classList.toggle('touch', v); { const c = $('hud').classList, { lefty, rswap } = save.opt; c.toggle('lefty', !!lefty); c.toggle('rswap', !!rswap); c.toggle('rflip', !!lefty !== !!rswap); } }
   addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touch) setTouch(true); audio(); }, true);
   for (const t of ['pointerup', 'touchend', 'keydown', 'click']) addEventListener(t, audio, true); // phones only allow sound from a finished tap
   addEventListener('click', e => { if (e.target.closest?.('button')) setTimeout(blip, 30); }, true);
@@ -570,7 +570,7 @@
   const settings = () => { const o = save.opt, R = (n, k, l, h) => `<h3>${n}</h3>${opt(k, l, o[k])}${h ? `<p class="fx">${h}</p>` : ''}`, S = n => `<h3 class="grp">${n}</h3>`; return S('Controls')
     + R('Plane climb and dive', 'inv', [['true', 'Inverted'], ['false', 'Normal']], o.inv ? 'Pull down to climb, push up to dive, like a real flight stick.' : 'Push up to climb, pull down to dive.')
     + R('When you let go of a roll', 'roll', [['level', 'Level out'], ['stay', 'Stay at that angle']], o.roll === 'stay' ? 'Tap a roll to come back level.' : '')
-    + R('Plane sensitivity', 'sensP', lmh) + R('Steering sensitivity', 'sensC', lmh) + R('Touch button side', 'lefty', [['false', 'Right-handed'], ['true', 'Left-handed']]) + R('Automatic gas and throttle', 'auto', [['false', 'Off'], ['true', 'On']])
+    + R('Plane sensitivity', 'sensP', lmh) + R('Steering sensitivity', 'sensC', lmh) + R('Touch button side', 'lefty', [['false', 'Right-handed'], ['true', 'Left-handed']]) + R('Roll button positions', 'rswap', [['false', 'Standard'], ['true', 'Swapped']]) + R('Automatic gas and throttle', 'auto', [['false', 'Off'], ['true', 'On']])
     + S('Driving') + R('Rival difficulty', 'diff', [['0', 'Easy'], ['1', 'Normal'], ['2', 'Hard']]) + R('Drift assist', 'assist', [['1', 'On'], ['0', 'Off, simulation']]) + R('Racing line', 'line', yes) + R('Free roam traffic', 'traffic', yes)
     + S('Camera') + R('Field of view', 'fov', [['-9', 'Close'], ['0', 'Normal'], ['11', 'Wide']]) + R('Camera shake', 'shake', [['1', 'Full'], ['0.4', 'Low'], ['0', 'Off']])
     + S('Sound and units') + R('Volume', 'sound', [['false', 'Off'], ['0.25', 'Low'], ['0.55', 'Medium'], ['true', 'Full']]) + R('Speed', 'kmh', [['false', 'mph'], ['true', 'km/h']]) + '<div class="acts" style="margin-top:22px"><button data-a="optreset">Reset these settings</button></div>'; };
@@ -646,7 +646,7 @@
     if (a === 'swap') { if (!save.owned.includes(look)) { t.textContent = 'Buy car first'; return; } const c = SWAP[k].find(o => o[0] === v)[2], stock = k === 'drv' && v === CARS[look].drive; if (c && !stock && !b['own_' + v]) { if (save.cr < c) { t.textContent = 'Not enough credits'; return; } save.cr -= c; b['own_' + v] = 1; } b[k] = stock ? '' : v; refresh(); store(); ui(true); }
     if (a === 'pre') { Object.assign(b, Object.fromEntries(SL.flatMap(g => g[1]).map(e => [e[0], Physics.TUNE[e[0]] ?? 0])), PRE[v][1]); refresh(); store(); ui(true); }
     if (a === 'opt') { const val = v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v; if (k === 'time' || k === 'rain') { save[k] = val; lookOf = save.time + save.rain; W.setLook(scene, renderer, save.time, save.rain); lamps(); } else save.opt[k] = val; if (k === 'gfx') setGfx(val); if (k === 'fps') $('fps').hidden = !val; if (k === 'res') { Gfx.scale = 1; dpr = baseDpr(); resize(); } store(); setTouch(touch); if (mode === 'drive') setSheet(true); else ui(true); }
-    if (a === 'optreset') { const f = fresh().opt; for (const q of ['inv', 'roll', 'sensP', 'sensC', 'lefty', 'auto', 'diff', 'assist', 'line', 'traffic', 'fov', 'shake', 'sound', 'kmh']) save.opt[q] = f[q]; store(); setTouch(touch); if (mode === 'drive') setSheet(true); else ui(true); }
+    if (a === 'optreset') { const f = fresh().opt; for (const q of ['inv', 'roll', 'sensP', 'sensC', 'lefty', 'rswap', 'auto', 'diff', 'assist', 'line', 'traffic', 'fov', 'shake', 'sound', 'kmh']) save.opt[q] = f[q]; store(); setTouch(touch); if (mode === 'drive') setSheet(true); else ui(true); }
     if (a === 'settings') setSheet(); if (a === 'setback') { store(); pause(); }
     if (netClick(a, v, t)) return;
     if (a === 'go') start(v); if (a === 'close') $('sheet').hidden = true; if (a === 'resume') resume(); if (a === 'garage') garage(); if (a === 'again') start(kindNow, lastCourse); if (a === 'reset') { reset(); resume(); }

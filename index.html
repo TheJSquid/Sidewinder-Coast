@@ -100,8 +100,8 @@ em{font-style:normal;font-weight:600;font-size:14px}em.up{color:#8ff0a4}em.dn{co
 @media(orientation:portrait){#chain{left:62%;width:160px}.touch.fly #dash{bottom:calc(248px + var(--b))}}
 @media(orientation:landscape) and (max-height:460px){.fly #rollL{bottom:calc(84px + var(--b));right:calc(182px + var(--r))}.fly #rollR{bottom:calc(22px + var(--b));right:calc(182px + var(--r))}}
 /* Left-handed: mirror the touch layer, then flip each button back so its label reads normally */
-.lefty #touch{transform:scaleX(-1)}.lefty #touch>div{transform:scaleX(-1)}.lefty.fly #rollL{right:calc(14px + var(--r))}.lefty.fly #rollR{right:calc(100px + var(--r))}
-@media(orientation:landscape) and (max-height:460px){.lefty.fly #rollL,.lefty.fly #rollR{right:calc(182px + var(--r))}}
+.lefty #touch{transform:scaleX(-1)}.lefty #touch>div{transform:scaleX(-1)}.rflip.fly #rollL{right:calc(14px + var(--r))}.rflip.fly #rollR{right:calc(100px + var(--r))}
+@media(orientation:landscape) and (max-height:460px){.rflip.fly #rollL,.rflip.fly #rollR{right:calc(182px + var(--r))}.rswap.fly #rollL{bottom:calc(22px + var(--b))}.rswap.fly #rollR{bottom:calc(84px + var(--b))}}
 #card h3{font:600 15px Barlow,sans-serif;color:var(--dim);margin:14px 0 7px}#card h3.grp{font:italic 800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;margin:22px 0 4px}
 @media(max-height:460px){#msg{top:27%}#map{width:88px;height:88px}#ev{top:calc(104px + var(--t))}#pts{font-size:38px}}
 </style>
