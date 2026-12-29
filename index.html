@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sidewinder Coast</title>
-<meta name="claude:search" content="Sidewinder Coast is a 3D open-road driving and drifting game played in the browser. You customize one of five cars in a garage (paint, liveries, wheels, bodykits, spoilers, upgrades, tuning), then free roam an island loop, hold top speed down a two-mile causeway into a giant jump, race five rivals, chase a drift score, or hit stunt ramps for backflips, barrel rolls and 360 spins. It has a sunny coastal look with day, golden hour, night and rain. Similar to Forza Horizon style arcade racers. Friends can race together online with a room code. Touch, keyboard and gamepad.">
+<meta name="claude:search" content="Sidewinder Coast is a 3D driving, drifting and flying game played in the browser. You customize 20 cars (paint, bodykits, upgrades, deep tuning with measured 0-60 and top speed), then race seven road courses, fly six planes through ring courses, hit stunt ramps, drift for points or free roam an island with a two-mile causeway. Day, golden hour, night and rain. Similar to Forza Horizon style arcade racers. Friends can race cars or planes together online with a room code. Touch, keyboard and gamepad.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,700;1,800&family=Barlow:wght@500;600&display=swap">
 <style>
@@ -50,8 +50,12 @@ input[type=text]{font:600 18px "Barlow Condensed",sans-serif;height:44px;width:1
 input[type=range]{width:100%;height:36px;accent-color:var(--hot);margin:0}
 .car{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;padding:10px 12px;margin-bottom:8px;background:var(--deep)}
 .car b{font:italic 800 24px/1 "Barlow Condensed",sans-serif}.car span{font-size:14px;opacity:.8}.car i{font:italic 800 22px/1 "Barlow Condensed",sans-serif;text-align:right}
-.stat{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:15px;margin-bottom:6px}.stat div{height:8px;background:var(--deep)}.stat div i{display:block;height:100%;background:var(--aqua)}
-.stat b{text-align:right}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:10px;font-size:15px;padding:4px 0;border-top:1px solid var(--line)}.stat span{color:var(--dim)}.stat b{text-align:right;min-width:74px;font-variant-numeric:tabular-nums}
+em{font-style:normal;font-weight:600;font-size:14px}em.up{color:#8ff0a4}em.dn{color:#ff9a86}
+#stats{position:sticky;top:-12px;z-index:2;background:var(--ink);margin:-12px -16px 6px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}.keys{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 12px;align-items:start}.keys div{font-size:14px;line-height:1.2}.keys div span{display:block;color:var(--dim);white-space:nowrap}.keys div b{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}.keys em{display:block;font-size:14px;min-height:17px;line-height:1.2}#pane button.more{min-height:32px;padding:0 10px;font-size:14px;margin-top:4px;background:none}
+.rank{font-size:26px;margin:2px 0 0;display:flex;align-items:flex-start;gap:8px}.rank i,.rk u{font-style:italic;text-decoration:none;padding:1px 9px 2px;border-radius:4px;color:#0a262c}
+.cD{background:#9fb4b8}.cC{background:#f2c21a}.cB{background:#ff9d3c}.cA{background:#ff6a5a}.cS{background:#c79bff}.cX{background:#3df0c4}
+.fx{margin:7px 0 0;font-size:15px;color:var(--dim)}#pane h3.grp{font:italic 800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;margin:24px 0 4px}.sl{display:flex;justify-content:space-between;margin-top:12px}.sl b{font-variant-numeric:tabular-nums}
 .lab{display:flex;justify-content:space-between;font-size:15px}
 #foot{display:flex;gap:10px;padding:10px 16px 12px;background:var(--deep);flex:none}#foot .go{flex:1;min-height:52px}
 @media(orientation:landscape) and (min-width:640px){#panel{position:absolute;right:0;top:0;bottom:0;height:auto;width:min(46%,410px);padding-right:var(--r)}#top{width:calc(100% - min(46%,410px))}#cr{font-size:24px}}
@@ -73,6 +77,10 @@ input[type=range]{width:100%;height:36px;accent-color:var(--hot);margin:0}
 #skill{font-size:20px;min-height:44px;white-space:pre-line;margin-top:4px;line-height:1.1}#bar{height:4px;background:#fff;margin:5px auto 0;width:100%;transform-origin:center}
 #tags div{position:absolute;left:0;top:0;padding:2px 8px;border-radius:4px;background:rgba(9,35,41,.72);font:600 14px Barlow,sans-serif;white-space:nowrap;text-shadow:none}
 #tags div.out{background:rgba(255,75,46,.9)}
+#gate{position:absolute;left:0;top:0;padding:3px 9px;border-radius:4px;background:rgba(9,35,41,.78);border-left:4px solid var(--hot);font:600 15px Barlow,sans-serif;white-space:nowrap;text-shadow:none}#gate.out{background:var(--hot);color:#240700}
+#rollL,#rollR{display:none!important}.fly #rollL,.fly #rollR{display:grid!important;width:76px;height:52px;font-size:14px!important;line-height:1.1;text-align:center}
+#rollL{right:calc(100px + var(--r));bottom:calc(182px + var(--b))}#rollR{right:calc(14px + var(--r));bottom:calc(182px + var(--b))}
+.fly #steer{width:156px;height:156px;border-radius:50%!important}.fly #steer svg{display:none}.fly #gear{font-size:22px;display:block;margin:0 0 6px}.touch .fly #gear,.fly.touch #gear{font-size:20px}
 #fps{position:fixed;right:12px;top:calc(66px + var(--t));z-index:6;font:600 14px Barlow,sans-serif;pointer-events:none;text-shadow:0 1px 3px #000}
 #msg{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);font-size:clamp(28px,min(8vw,11vh),64px);text-align:center;width:92%;white-space:pre-line}
 #dash{white-space:nowrap;position:absolute;right:calc(26px + var(--r));bottom:calc(20px + var(--b));text-align:right;width:220px}
@@ -89,29 +97,35 @@ input[type=range]{width:100%;height:36px;accent-color:var(--hot);margin:0}
 #hand{right:calc(100px + var(--r));bottom:calc(100px + var(--b));width:72px;height:72px}
 .touch #dash{right:auto;left:50%;transform:translateX(-50%);bottom:calc(196px + var(--b));width:176px;text-align:center}.touch #spd{font-size:58px}.touch #gear{font-size:24px}
 @media(orientation:landscape){.touch #dash{bottom:calc(18px + var(--b))}#chain{top:calc(12px + var(--t))}}
-@media(orientation:portrait){#chain{left:62%;width:160px}}
+@media(orientation:portrait){#chain{left:62%;width:160px}.touch.fly #dash{bottom:calc(248px + var(--b))}}
+@media(orientation:landscape) and (max-height:460px){.fly #rollL{bottom:calc(84px + var(--b));right:calc(182px + var(--r))}.fly #rollR{bottom:calc(22px + var(--b));right:calc(182px + var(--r))}}
+/* Left-handed: mirror the touch layer, then flip each button back so its label reads normally */
+.lefty #touch{transform:scaleX(-1)}.lefty #touch>div{transform:scaleX(-1)}.rflip.fly #rollL{right:calc(14px + var(--r))}.rflip.fly #rollR{right:calc(100px + var(--r))}
+@media(orientation:landscape) and (max-height:460px){.rflip.fly #rollL,.rflip.fly #rollR{right:calc(182px + var(--r))}.rswap.fly #rollL{bottom:calc(22px + var(--b))}.rswap.fly #rollR{bottom:calc(84px + var(--b))}}
+#card h3{font:600 15px Barlow,sans-serif;color:var(--dim);margin:14px 0 7px}#card h3.grp{font:italic 800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;margin:22px 0 4px}
 @media(max-height:460px){#msg{top:27%}#map{width:88px;height:88px}#ev{top:calc(104px + var(--t))}#pts{font-size:38px}}
 </style>
 <div id="fps" hidden></div>
 <section id="hud" hidden>
   <canvas id="map" width="224" height="224"></canvas><div id="ev" class="num"></div>
   <div id="chain"><div id="pts" class="num"></div><div id="mult" class="num"></div><div id="bar"></div><div id="skill" class="num"></div></div>
-  <div id="tags"></div><div id="msg" class="num"></div>
+  <div id="tags"></div><div id="gate" hidden></div><div id="msg" class="num"></div>
   <div class="btns">
     <button id="bRew" aria-label="Hold to rewind"><svg viewBox="0 0 24 24"><path d="M11 6 4 12l7 6zM20 6l-7 6 7 6z"/></svg></button>
     <button id="bCam" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg></button>
     <button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   </div>
   <div id="dash"><div id="tach"><i></i></div><span id="gear" class="num">1</span><span id="spd" class="num">0</span> <span id="unit">mph</span></div>
-  <div id="touch"><div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24" style="position:absolute;left:12px"><path d="m14 6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="position:absolute;right:12px"><path d="m10 6 6 6-6 6"/></svg><span id="knob"></span></div><div id="hand">Drift</div><div id="brake">Brake</div><div id="gas">Gas</div></div>
+  <div id="touch"><div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24" style="position:absolute;left:12px"><path d="m14 6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="position:absolute;right:12px"><path d="m10 6 6 6-6 6"/></svg><span id="knob"></span></div><div id="rollL">Roll left</div><div id="rollR">Roll right</div><div id="hand">Drift</div><div id="brake">Brake</div><div id="gas">Gas</div></div>
 </section>
 
 <style>
 #sheet{position:fixed;inset:0;z-index:5;background:rgba(6,28,33,.72);display:grid;place-items:center;padding:calc(12px + var(--t)) 16px calc(12px + var(--b));overflow:auto}
 #card{background:var(--ink);width:min(100%,460px);padding:22px 20px 20px;border-radius:10px;max-height:100%;overflow:auto}
-#card h2{font-size:38px;margin-bottom:12px}#card p{margin:0 0 12px;color:var(--dim)}
+#card h2{font-size:38px;margin-bottom:12px}#card p{margin:0 0 12px;color:var(--dim)}#card p.fx{margin:9px 0 0}
 .mode{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;background:var(--deep)}.mode b{display:block;font:italic 800 26px/1 "Barlow Condensed",sans-serif;margin-bottom:4px}.mode span{font-size:15px;color:var(--dim)}
 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;margin:0 0 16px}dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right}
+#card h3.sec{font-size:22px;color:var(--aqua);margin:16px 0 8px}.crs{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.crs svg{width:64px;height:64px;fill:none;stroke:var(--hot);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.crs span{display:block}.mode.crs span+span{color:var(--txt);font-size:14px;margin-top:3px}
 .acts{display:grid;gap:8px}.fld{display:block;font:600 15px Barlow,sans-serif;color:var(--dim);margin:0 0 6px}#card input[type=text]{width:100%;text-transform:none}#card #code{text-transform:uppercase}.joinrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#card .row button[aria-pressed=true]{color:#0a262c}#who div,#rank div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:var(--deep);margin-bottom:6px}#who span,#rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#netmsg{margin:12px 0 0;min-height:22px}#who,#rank{margin-bottom:12px}
 </style>
 <div id="sheet" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
@@ -120,10 +134,13 @@ dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;margin:0 0
 <script src="physics.js"></script>
 <script src="car.js"></script>
 <script src="cardetail.js"></script>
+<script src="carstyle.js"></script>
 <script src="noise.js"></script>
 <script src="gfx.js"></script>
 <script src="world.js"></script>
 <script src="nature.js"></script>
+<script src="courses.js"></script>
+<script src="plane.js"></script>
 <script src="net.js"></script>
 <script src="game.js"></script>
 </body>

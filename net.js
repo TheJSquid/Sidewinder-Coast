@@ -3,7 +3,7 @@
 //  - inside Claude: the artifact's built-in room, for people who were invited to it
 // Everyone shares a small object: slow facts (name, car, room state) and a fast state 20 times a second.
 {
-  const MAX = 6, PRE = 'sidewinder-coast-v1-', CFG = window.SIDEWINDER_NET || {}, now = () => Date.now();
+  const MAX = 6, PRE = 'sidewinder-coast-v2-', CFG = window.SIDEWINDER_NET || {}, now = () => Date.now();
   const N = window.Net = { on: false, host: false, me: '', code: '', pub: false, peers: new Map(), hostId: '', change() { }, closed() { }, MAX };
   let impl = null, off = new Map();
   const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rand = n => { const a = crypto.getRandomValues(new Uint32Array(n)); return [...a].map(v => letters[v % letters.length]).join(''); };
@@ -11,25 +11,27 @@
   // ---- everything from other players is checked before use ----
   const num = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d, hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
   const text = (v, n) => typeof v === 'string' ? v.replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, n) : '';
+  const LOOKS = ['finish', 'livery', 'wheel', 'rimsize', 'width', 'kit', 'front', 'diffuser', 'spoiler', 'hood', 'roof', 'exhaust', 'tint', 'hl', 'pl', 'glow'];
   function cleanBuild(car, b) {
-    const P = Cars.PARTS, s = Cars.stockBuild(car); if (!b || typeof b !== 'object') return s; const pick = (k, l) => { if (l.some(e => String(e[0]) === String(b[k]))) s[k] = k === 'kit' ? +b[k] : b[k]; };
-    for (const k of ['paint', 'paint2', 'rim', 'smoke']) s[k] = hex(b[k], s[k]); for (const k of ['finish', 'livery', 'wheel', 'kit', 'spoiler', 'hood', 'tint', 'glow']) pick(k, P[k]);
+    const P = Cars.PARTS, s = Cars.stockBuild(car); if (!b || typeof b !== 'object') return s; const pick = (k, l) => { if (l.some(e => String(e[0]) === String(b[k]))) s[k] = ['kit', 'rimsize', 'width'].includes(k) ? +b[k] : b[k]; };
+    for (const k of ['paint', 'paint2', 'paint3', 'rim', 'cal', 'smoke']) s[k] = hex(b[k], s[k]); for (const k of LOOKS) pick(k, P[k]);
     s.num = text(b.num, 2); s.plate = text(b.plate, 8).toUpperCase(); s.ride = num(b.ride, -9, 4); s.camber = num(b.camber, 0, 9); return s;
   }
-  N.pack = b => { const o = {}; for (const k of ['paint', 'paint2', 'rim', 'smoke', 'finish', 'livery', 'wheel', 'kit', 'spoiler', 'hood', 'tint', 'glow', 'num', 'plate', 'ride', 'camber']) o[k] = b[k]; return o; };
+  N.pack = b => { const o = {}; for (const k of ['paint', 'paint2', 'paint3', 'rim', 'cal', 'smoke', ...LOOKS, 'num', 'plate', 'ride', 'camber']) o[k] = b[k]; return o; };
   function facts(d) { // name, car, build, ready
-    const c = {}; if ('n' in d) c.name = text(d.n, 14); if ('c' in d) { c.car = typeof d.c === 'string' && Object.hasOwn(Cars.CARS, d.c) ? d.c : 'kestrel'; c.build = cleanBuild(c.car, d.b); if (N.pub) c.build.plate = 'COAST'; } if ('fin' in d) c.fin = d.fin === null ? null : num(d.fin, 0, 36000, null); if ('rid' in d) c.rid = num(d.rid, 0, 1e9); return c;
+    const c = {}; if ('n' in d) c.name = text(d.n, 14); if ('c' in d) { c.car = typeof d.c === 'string' && Object.hasOwn(Cars.CARS, d.c) ? d.c : 'kestrel'; c.build = cleanBuild(c.car, d.b); if (N.pub) c.build.plate = 'COAST'; } if ('w' in d && d.w && typeof d.w === 'object') { const id = typeof d.w.id === 'string' && Object.hasOwn(Planes.PLANES, d.w.id) ? d.w.id : 'gull', k = Planes.stock(id); c.wing = { id, paint: hex(d.w.paint, k.paint), paint2: hex(d.w.paint2, k.paint2), trail: hex(d.w.trail, k.trail) }; } if ('fin' in d) c.fin = d.fin === null ? null : num(d.fin, 0, 36000, null); if ('rid' in d) c.rid = num(d.rid, 0, 1e9); return c;
   }
+  const courseOf = g => { const L = g.ev === 'air' ? World.air : World.course; return typeof g.cs === 'string' && Object.hasOwn(L, g.cs) ? g.cs : g.ev === 'air' ? 'coast' : 'island'; };
   function game(g) { // only ever taken from the host
-    if (!g || typeof g !== 'object') return null; return { ph: g.ph === 'go' ? 'go' : 'lobby', ev: ['race', 'cruise', 'drift'].includes(g.ev) ? g.ev : 'race', rid: num(g.rid, 0, 1e9), at: num(g.at, 0, 1e14), time: ['golden', 'day', 'night'].includes(g.time) ? g.time : 'golden', rain: g.rain === true, grid: Array.isArray(g.grid) ? g.grid.filter(x => typeof x === 'string').slice(0, MAX) : [] };
+    if (!g || typeof g !== 'object') return null; return { ph: g.ph === 'go' ? 'go' : 'lobby', ev: ['race', 'cruise', 'drift', 'air', 'sky'].includes(g.ev) ? g.ev : 'race', cs: courseOf(g), rid: num(g.rid, 0, 1e9), at: num(g.at, 0, 1e14), time: ['golden', 'day', 'night'].includes(g.time) ? g.time : 'golden', rain: g.rain === true, grid: Array.isArray(g.grid) ? g.grid.filter(x => typeof x === 'string').slice(0, MAX) : [] };
   }
-  const LIM = [6000, 400, 6000, 1e6, 7, 7, 130, 60, 130, 1.2, 1e12, 1e8, 1e9, 7];
+  const LIM = [6000, 1200, 6000, 1e6, 7, 14, 260, 260, 260, 1.2, 1e12, 1e8, 1e9, 15];
   function motion(p, a) { // [x,y,z,yaw,pitch,roll,vx,vy,vz,steer,clock,progress,score,flags]
     if (!Array.isArray(a) || a.length < 14) return; const v = LIM.map((l, i) => num(a[i], i === 10 ? 0 : -(l === 1e12 ? 1e14 : l), i === 10 ? 1e14 : l, NaN)); if (v.some(Number.isNaN)) return;
     const last = p.snaps[p.snaps.length - 1]; if (last && v[10] <= last[10]) return; const lag = now() - v[10]; p.off = p.off === undefined ? lag : Math.min(p.off + .4, lag); p.snaps.push(v); if (p.snaps.length > 24) p.snaps.shift(); p.prog = v[11]; p.score = v[12]; p.seen = now();
   }
   const add = id => { let p = N.peers.get(id); if (!p) { p = { id, name: '', car: 'kestrel', build: Cars.stockBuild('kestrel'), snaps: [], prog: 0, score: 0, fin: null, rid: 0, ver: 0, seen: now() }; N.peers.set(id, p); } return p; };
-  function apply(id, d) { if (id === N.me || !d || typeof d !== 'object') return; const p = add(id); if (d.s) motion(p, d.s); const f = facts(d); if (Object.keys(f).length) { if (f.car) p.ver++; Object.assign(p, f); N.change(); } if (d.g && id === N.hostId) { const g = game(d.g); if (g) { N.game = g; if (d.hc) N.hostOff = undefined; N.change(); } } }
+  function apply(id, d) { if (id === N.me || !d || typeof d !== 'object') return; const p = add(id); if (d.s) motion(p, d.s); const f = facts(d); if (Object.keys(f).length) { if (f.car || f.wing) p.ver++; Object.assign(p, f); N.change(); } if (d.g && id === N.hostId) { const g = game(d.g); if (g) { N.game = g; if (d.hc) N.hostOff = undefined; N.change(); } } }
   const drop = id => { if (N.peers.delete(id)) N.change(); };
   // Host clock as seen here, so every countdown ends together
   N.hostNow = () => N.host ? now() : now() - (N.clock ?? N.peers.get(N.hostId)?.off ?? 0);
@@ -39,7 +41,7 @@
   N.move = s => { if (N.on) impl.fast(s); };
   N.setGame = g => { if (!N.host) return; N.game = game(g); N.share({ g }); N.change(); };
   N.leave = why => { if (!impl) return; const i = impl; impl = null; N.on = false; i.stop(); N.peers.clear(); N.game = null; N.host = false; N.code = ''; delete mine.g; if (why) N.closed(why); };
-  const begin = (i, o) => { impl = i; N.peers.clear(); Object.assign(N, { on: true, tried: null, wasHost: undefined, game: { ph: 'lobby', ev: 'race', rid: 0, at: 0, time: 'golden', rain: false, grid: [] }, clock: undefined }, o); };
+  const begin = (i, o) => { impl = i; N.peers.clear(); Object.assign(N, { on: true, tried: null, wasHost: undefined, game: { ph: 'lobby', ev: 'race', cs: 'island', rid: 0, at: 0, time: 'golden', rain: false, grid: [] }, clock: undefined }, o); };
 
   // ---- website: direct browser-to-browser connections, the host passes messages on ----
   function lib() { return window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = CFG.lib || 'vendor/peerjs.min.js'; s.onload = ok; s.onerror = () => no(Error('Online play could not load')); document.head.append(s); }); }
@@ -54,7 +56,7 @@
       const id = c.peer.replace(PRE, ''); if (c.label === 'fast') { const l = links.get(id); if (!l) { c.close(); return; } l.fast = c; c.on('data', a => { if (!links.has(id)) return; apply(id, { s: a }); for (const [o, k] of links) if (o !== id) pos(k, id, a); }); return; }
       c.on('open', () => { if (links.size >= MAX - 1) { send(c, { full: 1 }); setTimeout(() => c.close(), 400); return; } const everyone = { [N.me]: { ...mine } }; for (const [o, l] of links) everyone[o] = l.facts; links.set(id, { meta: c, facts: {} }); send(c, { hi: id, all: everyone, t: now() }); add(id); N.change(); });
       let budget = 90, heard = now(), beat = now(); const tick = setInterval(() => { const n = now(); budget = 90; if (n - beat > 5000) heard = n; beat = n; if (n - heard > 30000) { c.close(); bye(); } }, 1000); // a sleeping phone is not a lost player
-      c.on('data', d => { const l = links.get(id); if (!l || !d || typeof d !== 'object' || budget-- < 0) return; heard = now(); if (d.quit) return bye(); if (d.ping) { send(c, { pong: d.ping, t: now() }); return; } if (Array.isArray(d.s)) { apply(id, { s: d.s }); for (const [o, k] of links) if (o !== id) pos(k, id, d.s); return; } const f = {}; for (const k of ['n', 'c', 'b', 'fin', 'rid']) if (k in d) f[k] = d[k]; if (JSON.stringify(f).length > 1500) return; Object.assign(l.facts, f); apply(id, f); all({ from: id, d: f }, id); });
+      c.on('data', d => { const l = links.get(id); if (!l || !d || typeof d !== 'object' || budget-- < 0) return; heard = now(); if (d.quit) return bye(); if (d.ping) { send(c, { pong: d.ping, t: now() }); return; } if (Array.isArray(d.s)) { apply(id, { s: d.s }); for (const [o, k] of links) if (o !== id) pos(k, id, d.s); return; } const f = {}; for (const k of ['n', 'c', 'b', 'w', 'fin', 'rid']) if (k in d) f[k] = d[k]; if (JSON.stringify(f).length > 2500) return; Object.assign(l.facts, f); apply(id, f); all({ from: id, d: f }, id); });
       const bye = () => { clearInterval(tick); if (links.get(id)?.meta !== c) return; links.delete(id); drop(id); all({ bye: id }); }; c.on('close', bye); c.on('error', bye); c.on('iceStateChanged', s => { if (s === 'failed' || s === 'closed') bye(); });
     });
     const revive = setInterval(() => { if (impl === me && peer.disconnected && !peer.destroyed) try { peer.reconnect(); } catch (e) { } }, 3000); // keep the room findable after the phone slept or changed network
@@ -90,7 +92,7 @@
         const here = ch.peers.filter(p => p.kind === 'viewer' && typeof p.presence.born === 'number'), self = ch.peers.find(p => p.sameTab); if (self) meId = self.peer; if (!creating && here.filter(p => !p.sameTab).length >= MAX) { clearTimeout(t); N.leave(); return no(Error('That room is full')); }
         const h = here.slice().sort((a, b) => a.presence.born - b.presence.born || (a.peer < b.peer ? -1 : 1))[0]; if (self) N.me = meId; if (h && (N.hostId !== h.peer)) { N.hostId = h.peer; N.host = h.peer === meId; if (!N.host) delete mine.g; }
         for (const p of ch.left) { last.delete(p.peer); drop(p.peer); }
-        for (const p of here) { if (p.sameTab) continue; const q = p.presence, o = last.get(p.peer) || {}, d = {}; add(p.peer); for (const k of ['n', 'c', 'b', 'fin', 'rid', 'g', 's']) if (k in q && JSON.stringify(q[k]) !== JSON.stringify(o[k])) d[k] = q[k]; if ('b' in d && !('c' in d)) d.c = q.c; if ('c' in d) d.b = q.b; last.set(p.peer, q); if (Object.keys(d).length) apply(p.peer, d); }
+        for (const p of here) { if (p.sameTab) continue; const q = p.presence, o = last.get(p.peer) || {}, d = {}; add(p.peer); for (const k of ['n', 'c', 'b', 'w', 'fin', 'rid', 'g', 's']) if (k in q && JSON.stringify(q[k]) !== JSON.stringify(o[k])) d[k] = q[k]; if ('b' in d && !('c' in d)) d.c = q.c; if ('c' in d) d.b = q.b; last.set(p.peer, q); if (Object.keys(d).length) apply(p.peer, d); }
         N.change();
       }, () => N.leave('Online play disconnected')); if (creating) { clearTimeout(t); ok(true); }
     });
@@ -107,6 +109,6 @@
 
   // Smoothed position of another player: played back slightly late, between two known positions
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
-  N.at = p => { const S = p.snaps; if (!S.length) return null; const t = now() - p.off - 110; let i = S.length - 1; while (i > 0 && S[i][10] > t) i--; const a = S[i], b = S[i + 1]; if (b && a[10] <= t) { const k = (t - a[10]) / (b[10] - a[10]), o = a.slice(); for (let j = 0; j < 10; j++) o[j] = j >= 3 && j <= 5 ? a[j] + wrap(b[j] - a[j]) * k : a[j] + (b[j] - a[j]) * k; if (Math.hypot(b[0] - a[0], b[2] - a[2]) > 40) return b.slice(); return o; } const o = a.slice(), dt = Math.min(.35, Math.max(0, (t - a[10]) / 1000)); o[0] += a[6] * dt; o[1] += a[7] * dt; o[2] += a[8] * dt; return o; };
+  N.at = p => { const S = p.snaps; if (!S.length) return null; const t = now() - p.off - 110; let i = S.length - 1; while (i > 0 && S[i][10] > t) i--; const a = S[i], b = S[i + 1]; if (b && a[10] <= t) { const k = (t - a[10]) / (b[10] - a[10]), o = a.slice(); for (let j = 0; j < 10; j++) o[j] = j >= 3 && j <= 5 ? a[j] + wrap(b[j] - a[j]) * k : a[j] + (b[j] - a[j]) * k; if (Math.hypot(b[0] - a[0], b[2] - a[2]) > 110) return b.slice(); return o; } const o = a.slice(), dt = Math.min(.35, Math.max(0, (t - a[10]) / 1000)); o[0] += a[6] * dt; o[1] += a[7] * dt; o[2] += a[8] * dt; return o; };
   addEventListener('pagehide', () => N.leave());
 }

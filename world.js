@@ -42,6 +42,11 @@
     const A = near(50, -430), B = near(-130, 300), py = PLAZA.y = (m.y[A] + m.y[B]) / 2;
     const side = (i, pts) => { const r = sampleRoad([[m.x[i], m.z[i]], ...pts], false, 4), n = r.n; r.y = r.x.map((_, j) => lerp(m.y[i], py, ss(.04, .8, j / n)) - .035); finish(r); return r; };
     W.roads = [m, side(A, [[30, -350], [5, -270], [0, -200]]), side(B, [[-85, 215], [-70, 90], [-25, -40], [0, -100]])];
+    // Summit Pass climbs over the western ridge; the atoll is a circuit on its own sandy ring out at sea, with a link road
+    const S0 = near(-690, -150), S1 = near(-260, 180), pass = sampleRoad([[m.x[S0], m.z[S0]], [-612, -196], [-520, -262], [-420, -300], [-318, -268], [-296, -190], [-372, -128], [-376, -52], [-286, -34], [-206, -46], [-186, 24], [-236, 100], [m.x[S1], m.z[S1]]], false, 4);
+    pass.y = pass.x.map((_, j) => { const t = j / pass.n, h = ss(.03, .5, t) * ss(.97, .5, t); return lerp(m.y[S0], m.y[S1], ss(.04, .96, t)) + h * 44 - .035; }); finish(pass); pass.hill = 1; W.pass = pass; W.pass.ends = [S0, S1];
+    const atoll = W.atoll = sampleRoad([[-420, 900], [-250, 862], [-60, 930], [120, 872], [330, 850], [510, 925], [545, 1050], [410, 1140], [262, 1075], [120, 1165], [-60, 1185], [-190, 1090], [-330, 1185], [-470, 1130], [-520, 1000]], true, 4); atoll.y = atoll.x.map((_, j) => 5 + Math.sin(j / atoll.n * Math.PI * 10) * .7); finish(atoll); atoll.isle = 1;
+    { const C = near(0, 620); let k = 0, d = 1e9; for (let i = 0; i < atoll.n; i++) { const q = (atoll.x[i] + 60) ** 2 + (atoll.z[i] - 930) ** 2; if (q < d) { d = q; k = i; } } const l = sampleRoad([[m.x[C], m.z[C]], [-6, 700], [-40, 800], [atoll.x[k], atoll.z[k]]], false, 4); l.y = l.x.map((_, j) => lerp(m.y[C], atoll.y[k], ss(.05, .7, j / l.n)) - .035); finish(l); l.isle = 1; W.link = l; W.roads.push(pass, atoll, l); }
     let b = 0; for (const r of W.roads) { r.base = b; b += r.n; for (let i = 0; i < r.n; i++) W.samples.push([r, i]); }
   }
 
@@ -142,12 +147,12 @@
   }
 
   // ---- scenery ----
-  const solid = (x, z, r) => { const k = (x / 20 | 0) + ',' + (z / 20 | 0); (W.solids.get(k) || W.solids.set(k, []).get(k)).push([x, z, r]); };
+  const solid = (x, z, r, h) => { const k = (x / 20 | 0) + ',' + (z / 20 | 0); (W.solids.get(k) || W.solids.set(k, []).get(k)).push([x, z, r, h || 9]); };
   W.hits = (x, z) => { const o = [], a = x / 20 | 0, b = z / 20 | 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const l = W.solids.get((a + i) + ',' + (b + j)); if (l) for (const s of l) if ((s[0] - x) ** 2 + (s[1] - z) ** 2 < (s[2] + 3) ** 2) o.push(s); } return o; };
   function instances(scene, geo, mat, list, size, shadow = true) { // split into tiles so off-screen ones are skipped
     const t = new Map(); for (const e of list) { const k = Math.floor(e.x / size) + ',' + Math.floor(e.z / size); (t.get(k) || t.set(k, []).get(k)).push(e); }
     const d = new T.Object3D(), c = new T.Color();
-    for (const l of t.values()) { const m = new T.InstancedMesh(geo, mat, l.length); l.forEach((e, i) => { d.position.set(e.x, e.y, e.z); d.rotation.set(0, e.r || 0, 0); d.scale.set(e.s || 1, e.h || e.s || 1, e.d || e.s || 1); d.updateMatrix(); m.setMatrixAt(i, d.matrix); if (e.c) m.setColorAt(i, c.set(e.c)); }); m.castShadow = shadow; m.receiveShadow = true; m.computeBoundingSphere(); const hq = W.hq && W.hq.get(geo); if (hq) m.userData.hq = { geometry: hq[0], material: hq[1] }; { geo.boundingSphere || geo.computeBoundingSphere(); const big = geo.boundingSphere.radius * Math.max(...l.slice(0, 40).map(e => Math.max(e.s || 1, e.h || 0))); m.userData.far = hq ? 0 : big < .6 ? 130 : big < 1.7 ? 330 : big < 4 ? 520 : 0; W.inst.push(m); } scene.add(m); }
+    for (const l of t.values()) { const m = new T.InstancedMesh(geo, mat, l.length); l.forEach((e, i) => { d.position.set(e.x, e.y, e.z); d.rotation.set(e.p || 0, e.r || 0, 0, 'YXZ'); d.scale.set(e.s || 1, e.h || e.s || 1, e.d || e.s || 1); d.updateMatrix(); m.setMatrixAt(i, d.matrix); if (e.c) m.setColorAt(i, c.set(e.c)); }); m.castShadow = shadow; m.receiveShadow = true; m.computeBoundingSphere(); const hq = W.hq && W.hq.get(geo); if (hq) m.userData.hq = { geometry: hq[0], material: hq[1] }; { geo.boundingSphere || geo.computeBoundingSphere(); const big = geo.boundingSphere.radius * Math.max(...l.slice(0, 40).map(e => Math.max(e.s || 1, e.h || 0))); m.userData.far = hq ? 0 : big < .6 ? 130 : big < 1.7 ? 330 : big < 4 ? 520 : 0; W.inst.push(m); } scene.add(m); }
   }
   function blob(r, d, k, sx, sy) { const g = new T.IcosahedronGeometry(r, d), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + (hash(Math.round(p.getX(i) * 40) + k, Math.round(p.getZ(i) * 40 + p.getY(i) * 17)) - .5) * .34; p.setXYZ(i, p.getX(i) * f * sx, p.getY(i) * f * sy, p.getZ(i) * f * sx); } g.computeVertexNormals(); return g; }
   let lampMat, winMats = [], wallMaps;
@@ -165,7 +170,7 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
     const oak = merge([[cyl(.2, .34, 2.6, 1.3), '#6a4e38'], [at(blob(1.9, 1, 1, 1, .85), 0, 3.9, 0), '#6d8f3a'], [at(blob(1.35, 1, 5, 1, .85), 1.2, 3.3, .5), '#5f8234'], [at(blob(1.3, 1, 9, 1, .85), -1.1, 3.4, -.6), '#7a9a42']]);
     const palmParts = []; for (let i = 0; i < 6; i++) { const g = new T.CylinderGeometry(.13 - i * .008, .15 - i * .008, 1.25, 6); g.rotateZ(-.05 * i); g.translate(.03 * i * i, .6 + i * 1.18, 0); palmParts.push([g, i % 2 ? '#8d7355' : '#7d6549']); }
     for (let i = 0; i < 9; i++) { const g = new T.PlaneGeometry(.75, 3.3, 2, 5), p = g.attributes.position; for (let q = 0; q < p.count; q++) { const v = (p.getY(q) + 1.65) / 3.3, x = p.getX(q) * (1 - v * .75) * (v < .05 ? .4 : 1); p.setXYZ(q, x, Math.abs(x) * -.5 + v * 1.0 - v * v * 2.6, v * 3.1); } g.computeVertexNormals(); g.rotateY(i / 9 * 6.283 + .2); g.translate(.8, 7, 0); palmParts.push([g, i % 2 ? '#5f9440' : '#4f8238']); }
-    const palm = merge(palmParts), lists = { pine: [], oak: [], palm: [], bush: [] };
+    W.trees = [pine, oak, veg]; const palm = merge(palmParts), lists = { pine: [], oak: [], palm: [], bush: [] };
     const bushG = merge([[at(blob(.9, 1, 3, 1, .7), 0, .4, 0), '#7b8f3f'], [at(blob(.6, 1, 8, 1, .7), .8, .3, .3), '#92a04c']]); if (W.leafy) W.leafy(pine, oak, palm, bushG);
     const clear = (x, z) => { const k = cellOf(z) * (N + 1) + cellOf(x); return Math.hypot(x - PLAZA.x, z - PLAZA.z) > PLAZA.r + 12 && dist[k] > 6 && !corridor(x, z); };
     const put = (l, x, z, s, r) => { lists[l].push({ x, z, y: gridH(x, z) - .15, s, r: rnd() * 6.28 }); if (r) solid(x, z, r); };
@@ -190,7 +195,7 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
       roofs.push({ x, y: y + h + 1.5, z, r, s: w + .7, h: .5, d: 13.7, c: '#b5624a' }); awn.push({ x: x - m.tz[i] * s * 7.2, y: y + 4.4, z: z + m.tx[i] * s * 7.2, r, s: w * .8, h: .16, d: 1.8, c: ['#ff4b2e', '#1f6f5c', '#f2c21a'][rnd() * 3 | 0] });
       blocks.push({ x, y: y + 1.5, z, r, f, c, s, q: rnd() });
       { const fx = -m.tz[i] * s, fz = m.tx[i] * s, c = NC[rnd() * 5 | 0], k = (rnd() - .5) * 9; neon.push({ x: x + fx * 7.05, y: y + h + 1.2, z: z + fz * 7.05, r, s: w + .3, h: .13, d: .13, c }, { x: x + fx * 8.15, y: y + 4.36, z: z + fz * 8.15, r, s: w * .8, h: .1, d: .1, c: NC[rnd() * 5 | 0] }); if (rnd() < .75) signs[rnd() * 3 | 0].push({ x: x + fx * 7.5 + m.tx[i] * k, y: y + 5.2, z: z + fz * 7.5 + m.tz[i] * k, r, s: .32, h: 5.4, d: 1.35 }); }
-      W.houses.push([x, z]); for (const q of [-4, 4]) solid(x + m.tx[i] * q, z + m.tz[i] * q, 7);
+      W.houses.push([x, z]); for (const q of [-4, 4]) solid(x + m.tx[i] * q, z + m.tz[i] * q, 7, h + 2);
     }
     const bg = new T.BoxGeometry(1, 1, 1); bg.translate(0, .5, 0); const plain = Noise.surface(new T.MeshStandardMaterial({ roughness: .9 }), 'plain');
     const lo = W.townLo = new T.Group(); scene.add(lo); B.forEach((l, i) => l.length && instances(lo, bg, winMats[i], l, 300)); instances(lo, bg, plain, roofs, 300); instances(lo, bg, plain, awn, 300, false); if (Noise.HEAD) town(scene, blocks, bg);
@@ -206,8 +211,10 @@ k=clamp(-position.y/len,0.,1.);vec4 e=modelViewMatrix*p;v=-e.xyz;n=normalMatrix*
     const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(glows, 3)); W.glows = new T.Points(gg, new T.PointsMaterial({ map: tex(64, 64, x => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.18, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }), color: '#ffc677', size: 6, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0 })); W.glows.frustumCulled = false; scene.add(W.glows);
     { const cg = new T.ConeGeometry(3.4, 7, 48, 1, true); cg.translate(0, -3.5, 0); const cm = new T.InstancedMesh(cg, beamMat('#ffc677', .03, 7), glows.length / 3), d = new T.Matrix4(); for (let i = 0; i < glows.length / 3; i++) cm.setMatrixAt(i, d.makeTranslation(glows[i * 3], glows[i * 3 + 1], glows[i * 3 + 2])); cm.frustumCulled = false; cm.renderOrder = 4; cm.layers.set(1); W.cones = cm; cm.visible = false; scene.add(cm); }
     m.rail = [1, -1].map(() => new Uint8Array(m.n)); const seg = [];
-    [1, -1].forEach((s, a) => { const want = i => { const x = m.x[i] + m.tz[i] * s * 30, z = m.z[i] - m.tx[i] * s * 30; return !townI(i) && ((m.k[i] * -s > .009) || gridH(x, z) < m.y[i] - 6); }; for (let i = 0; i < m.n; i++) { let w = 0; for (let j = -4; j <= 4; j++) if (want(m.at(i + j))) w = 1; if (w && W.roads.slice(1).some(r => Math.hypot(r.x[0] - m.x[i], r.z[0] - m.z[i]) < 30)) w = 0; if (Math.hypot(ST.x - m.x[i], ST.z - m.z[i]) < 26 && (m.tz[i] * s < 0)) w = 0; m.rail[a][i] = w; }
-      for (let i = 0; i < m.n; i++) if (m.rail[a][i]) { const o = s * (HW + 2), x = m.x[i] + m.tz[i] * o, z = m.z[i] - m.tx[i] * o; seg.push({ x, y: ground(x, z).y, z, r: Math.atan2(m.tx[i], m.tz[i]) }); } });
+    [1, -1].forEach((s, a) => { const want = i => { const x = m.x[i] + m.tz[i] * s * 30, z = m.z[i] - m.tx[i] * s * 30; return !townI(i) && ((m.k[i] * -s > .009) || gridH(x, z) < m.y[i] - 6); }; for (let i = 0; i < m.n; i++) { let w = 0; for (let j = -4; j <= 4; j++) if (want(m.at(i + j))) w = 1; if (w && W.roads.slice(1).some(r => !r.closed && [0, r.n - 1].some(e => Math.hypot(r.x[e] - m.x[i], r.z[e] - m.z[i]) < 30))) w = 0; if (Math.hypot(ST.x - m.x[i], ST.z - m.z[i]) < 26 && (m.tz[i] * s < 0)) w = 0; m.rail[a][i] = w; }
+      for (let i = 0; i < m.n; i++) if (m.rail[a][i]) { const o = s * (HW + 2), x = m.x[i] + m.tz[i] * o, z = m.z[i] - m.tx[i] * o; seg.push({ x, y: ground(x, z).y, z, r: Math.atan2(m.tx[i], m.tz[i]), p: -Math.atan(m.slope[i]) }); } });
+    // rails on the outside of bends and along drops on the pass and the atoll
+    for (const r of [W.pass, W.atoll]) { r.rail = [1, -1].map(() => new Uint8Array(r.n)); [1, -1].forEach((s, a) => { const want = i => { const x = r.x[i] + r.tz[i] * s * 26, z = r.z[i] - r.tx[i] * s * 26; return r.k[i] * -s > .012 || r.hill && gridH(x, z) < r.y[i] - 5; }; for (let i = 0; i < r.n; i++) { let w = 0; for (let j = -4; j <= 4; j++) if (want(r.at(i + j))) w = 1; if (!r.closed && (i < 9 || i > r.n - 10)) w = 0; if (r === W.atoll && Math.hypot(W.link.x[W.link.n - 1] - r.x[i], W.link.z[W.link.n - 1] - r.z[i]) < 30) w = 0; r.rail[a][i] = w; if (w) { const o = s * (HW + 2), x = r.x[i] + r.tz[i] * o, z = r.z[i] - r.tx[i] * o; seg.push({ x, y: ground(x, z).y, z, r: Math.atan2(r.tx[i], r.tz[i]), p: -Math.atan(r.slope[i]) }); } } }); }
     const len = m.step * 1.06; instances(scene, merge([[box(.05, .3, len, 0, .62, 0), '#d5d9da'], [box(.07, .06, len, 0, .62, 0), '#9aa1a4'], [box(.1, .75, .1, 0, .3, 0), '#7b8286']]), new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .5 }), seg, 300, false);
   }
   const plain0 = () => new T.MeshStandardMaterial({ vertexColors: true, roughness: .7 });
@@ -410,6 +417,11 @@ gl_FragColor=vec4(max(c,0.),1.);}` })); skyBake.frustumCulled = false;
   // Speed each part of the loop can carry, for rival drivers
   function speeds() { const m = W.main, v = m.k.map(k => Math.min(75, Math.sqrt(10.5 / Math.max(Math.abs(k), .0012)))); for (let p = 0; p < 2; p++) for (let i = m.n - 1; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[m.at(i + 1)] ** 2 + 2 * 8 * m.step)); m.v = v; }
 
-  W.build = function (scene) { W.mirrorOff = []; Noise.bake(); buildRoads(); placeStrip(); stamp(); terrain(scene); roadMesh(scene); atmosphere(scene); scenery(scene); props(scene); ramps(scene); causeway(scene); if (Noise.HEAD) sidewalks(scene); details(scene); if (W.nature) { W.nature.groundMaps(); W.rocks(scene, instances, solid); W.nature.grass(scene, matchMedia('(pointer:coarse)').matches); } speeds(); };
-  Object.assign(W, { ground, project, gridH, lerp, ss }); window.World = W;
+  W.build = function (scene) { W.mirrorOff = []; Noise.bake(); buildRoads(); placeStrip(); stamp(); terrain(scene); roadMesh(scene); atmosphere(scene); scenery(scene); props(scene); ramps(scene); causeway(scene); if (Noise.HEAD) sidewalks(scene); details(scene); if (W.nature) { W.nature.groundMaps(); W.rocks(scene, instances, solid); W.nature.grass(scene, matchMedia('(pointer:coarse)').matches); } speeds(); planting(scene); if (W.makeCourses) W.makeCourses(); };
+  // Trees along the pass, palms on the atoll
+  function planting(scene) {
+    const [pine, oak, veg] = W.trees, P = [], O = [], L = []; for (const r of [W.pass, W.atoll, W.link]) for (let i = 3; i < r.n - 3; i += r.hill ? 1 : 3) for (const s of [1, -1]) { if (rnd() < (r.hill ? .5 : .45)) continue; const o = s * (HW + 7.5 + rnd() * rnd() * (r.hill ? 60 : 26)), x = r.x[i] + r.tz[i] * o, z = r.z[i] - r.tx[i] * o, p = project(x, z), h = gridH(x, z); if (!p || Math.abs(p.lat) < HW + 6.5 || h < 2.6 || Math.hypot(x - PLAZA.x, z - PLAZA.z) < PLAZA.r + 12) continue; const e = { x, y: h - .15, z, s: .8 + rnd() * .7, r: rnd() * 6.28 }; (r.isle && h < 9 ? L : rnd() < .8 ? P : O).push(e); solid(x, z, .35); }
+    instances(scene, pine, veg, P, 260); instances(scene, oak, veg, O, 260); instances(scene, W.palm[0], W.palm[1], L, 260);
+  }
+  Object.assign(W, { ground, project, gridH, lerp, ss, sampleRoad, finish }); window.World = W;
 }
