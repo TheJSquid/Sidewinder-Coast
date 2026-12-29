@@ -76,10 +76,15 @@
   }
 
   // ---- flight ----
-  const fresh = () => ({ bank: 0, pitch: 0, v: 0, tank: 1, ground: false, spin: 0, spinDir: 0, cut: 0, dead: 0, on: 0, yr: 0 });
+  const fresh = () => ({ bank: 0, pitch: 0, v: 0, tank: 1, ground: false, ra: 0, rv: 0, rh: 0, rd: 0, rt: null, cut: 0, dead: 0, on: 0, yr: 0 });
   // c: position and heading shared with cars. f: flight state. inp: {steer, lift, gas, brake, boost}
   function step(c, f, inp, s, dt) {
-    f.cut = Math.max(0, f.cut - dt); if (f.spinDir) { f.spin += dt / .85; if (f.spin >= 1) { f.spin = 0; f.spinDir = 0; } }
+    f.cut = Math.max(0, f.cut - dt);
+    // Rolling. Hold a side to keep rolling, hold both to freeze the angle, let go to swing back level. A tap is one full roll
+    { const TA = Math.PI * 2, R = f.ground ? 0 : inp.roll || 0; if (f.ground) { f.ra = f.rv = f.rh = 0; f.rt = null; }
+      else if (R === 2) { f.rt = null; f.rh = 9; f.rv -= f.rv * Math.min(1, dt * 45); } else if (R) { if (R !== f.rd || !f.held) f.rh = 0; f.rd = R; f.rt = null; f.rh += dt; f.rv += (R * 7.4 - f.rv) * Math.min(1, dt * 12); }
+      else if (f.held && f.rh < .24) f.rt = (f.rd > 0 ? Math.floor(f.ra / TA + 1e-6) + 1 : Math.ceil(f.ra / TA - 1e-6) - 1) * TA; else if (f.held || f.rt === null) f.rt = Math.round(f.ra / TA) * TA;
+      f.held = !!R; if (!R && f.rt !== null) { const e = f.rt - f.ra; f.rv += (clamp(e * 6, -7.4, 7.4) - f.rv) * Math.min(1, dt * 14); if (Math.abs(e) < .01 && Math.abs(f.rv) < .3) { f.ra = f.rv = 0; f.rt = 0; } } f.ra += f.rv * dt; }
     f.on = inp.boost && f.tank > .01 && !f.cut && !f.ground ? 1 : 0; if (f.on) f.tank = Math.max(0, f.tank - s.burn * dt);
     if (f.ground) {
       const g = W.ground(c.x, c.z), want = inp.gas ? s.max : 0; f.v += (inp.gas ? 13 * (1 - f.v / (s.max * 1.1)) : -2.2) * dt - (inp.brake ? 17 : 0) * dt - (g.road ? 0 : f.v * .05) * dt; f.v = clamp(f.v, 0, s.max); f.bank += -f.bank * Math.min(1, dt * 7);
@@ -93,11 +98,11 @@
     f.bank += (inp.steer * 1.22 - f.bank) * Math.min(1, dt * 3.6 * s.agile); const grip = Math.pow(s.cruise / Math.max(f.v, 20), .35) * (inp.brake > .1 ? 1.25 : 1);
     f.yr = Math.sin(f.bank) * s.turn * grip; c.yaw += f.yr * dt;
     const up = Math.abs(inp.lift) < .06 ? -f.pitch * .9 : inp.lift * s.agile * .98; f.pr = (f.pr || 0) + (up - (f.pr || 0)) * Math.min(1, dt * 6); f.pitch = clamp(f.pitch + f.pr * dt, -1.15, 1.15); if (c.y > 620) f.pitch = Math.min(f.pitch, (640 - c.y) * .02);
-    const cp = Math.cos(f.pitch), q = f.spinDir ? Math.sin(f.spin * Math.PI) * 17 * f.spinDir : 0; c.vx = Math.sin(c.yaw) * cp * f.v + Math.cos(c.yaw) * q; c.vz = Math.cos(c.yaw) * cp * f.v - Math.sin(c.yaw) * q; c.vy = Math.sin(f.pitch) * f.v;
+    const cp = Math.cos(f.pitch), q = Math.sin(f.ra) * 9 + (f.rh < .24 && f.rt ? f.rd * 11 * Math.min(1, Math.abs(f.rv) / 7) : 0); c.vx = Math.sin(c.yaw) * cp * f.v + Math.cos(c.yaw) * q; c.vz = Math.cos(c.yaw) * cp * f.v - Math.sin(c.yaw) * q; c.vy = Math.sin(f.pitch) * f.v;
     c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.speed = f.v;
     // ground, sea, trees and buildings
     const g = W.ground(c.x, c.z), gy = Math.max(g.y, .4), h = c.y - gy; if (h < 0) {
-      const g2 = W.ground(c.x + Math.sin(c.yaw) * 5, c.z + Math.cos(c.yaw) * 5).y, sl = Math.atan2(g2 - g.y, 5), hit = Math.sin(clamp(f.pitch - sl, -1.4, 1.4)) * f.v; if (g.y < .35 || h < -3.5 || hit < -11 || Math.abs(f.bank) > .75 || sl > .5) { f.dead = 1; return; } c.y = gy; f.ground = true; f.touch = hit; f.pitch = sl; f.spinDir = 0; f.spin = 0; return;
+      const g2 = W.ground(c.x + Math.sin(c.yaw) * 5, c.z + Math.cos(c.yaw) * 5).y, sl = Math.atan2(g2 - g.y, 5), hit = Math.sin(clamp(f.pitch - sl, -1.4, 1.4)) * f.v; if (g.y < .35 || h < -3.5 || hit < -11 || Math.abs(f.bank) > .75 || Math.cos(f.ra) < .72 || sl > .5) { f.dead = 1; return; } c.y = gy; f.ground = true; f.touch = hit; f.pitch = sl; f.ra = f.rv = 0; f.rt = null; return;
     }
     if (h < 26) for (const o of W.hits(c.x, c.z)) if (h < (o[3] || 9) && Math.hypot(o[0] - c.x, o[1] - c.z) < o[2] + 1.7) { f.dead = 1; return; }
   }
