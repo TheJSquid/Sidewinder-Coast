@@ -30,11 +30,11 @@
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
   }
   const cyl = (a, b, h, x, y, z, ax = 'z', n = 20) => { const g = new T.CylinderGeometry(a, b, h, n); if (ax === 'z') g.rotateX(Math.PI / 2); if (ax === 'x') g.rotateZ(Math.PI / 2); g.translate(x, y, z); return g; };
-  const rod = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), g = new T.CylinderGeometry(r, r, A.distanceTo(B), 8); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize())); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return g; };
+  const rod = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), g = new T.CylinderGeometry(r, r, A.distanceTo(B), 8); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize())); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); g.userData.leg = { a, b }; return g; };
 
   function build(id, b, lite) {
-    const s = PLANES[id], g = new T.Group(), body = new T.Group(), c1 = b.paint, c2 = b.paint2, K = '#16181a', M = '#aeb5b9', P = [], glass = [], props = [], glow = [], lamps = [], edge = []; g.add(body); let wr = .24, gear = 1.05;
-    const wheel = (x, y, z, r = .24) => { const t = new T.TorusGeometry(r * .7, r * .32, 10, 24); t.rotateY(Math.PI / 2); t.translate(x, y, z); P.push([t, K], [cyl(r * .5, r * .5, .1, x, y, z, 'x'), M]); };
+    const s = PLANES[id], g = new T.Group(), body = new T.Group(), c1 = b.paint, c2 = b.paint2, K = '#16181a', M = '#aeb5b9', P = [], glass = [], props = [], glow = [], lamps = [], edge = [], legs = []; g.add(body); let wr = .24, gear = 1.05;
+    const wheel = (x, y, z, r = .24) => { const t = new T.TorusGeometry(r * .7, r * .32, 10, 24); t.rotateY(Math.PI / 2); t.translate(x, y, z); legs.push({ at: [x, y, z], r, parts: [[t, K], [cyl(r * .5, r * .5, .1, x, y, z, 'x'), M]] }); };
     const lampAt = (x, y, z, r) => { P.push([cyl(r * 1.25, r * 1.1, .08, x, y, z - .03, 'z', 28), '#aeb5b9'], [cyl(r * 1.05, r * 1.05, .03, x, y, z + .004, 'z', 28), '#0a0b0d']); lamps.push(new T.SphereGeometry(r * .85, 20, 12).scale(1, 1, .4).translate(x, y, z + .014)); };
     const strip = (w, h, d, x, y, z, rx = 0, ry = 0, rz = 0) => lamps.push(box(w, h, d, x, y, z, rx, ry, rz));
     const prop = (x, y, z, r, n = 3) => props.push([x, y, z, r, n]);
@@ -47,7 +47,7 @@
       glass.push(hull(spline([[-1.2, .35, .28, .62, 3], [-.5, .585, .4, .55, 3.4], [.8, .57, .4, .55, 3.4], [1.55, .5, .1, .5, 3]]))); pilot(.62, .55); prop(0, -.02, 3.12, 1.02, 2);
     } else if (id === 'dragonfly') {
       P.push([hull(spline([[-3.2, .05, .16, .2], [-2.2, .2, .3, .14], [-.6, .42, .5, .06, 2.4], [.9, .5, .56, 0, 2.4], [1.9, .54, .56, 0], [2.35, .52, .53, 0], [2.5, .4, .42, 0]])), c1], [cyl(.55, .55, .5, 0, 0, 2.15, 'z', 36), c2], [cyl(.4, .4, .06, 0, 0, 2.5, 'z', 30), K]); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; P.push([rod([Math.cos(a) * .16, Math.sin(a) * .16, 2.52], [Math.cos(a) * .42, Math.sin(a) * .42, 2.5], .06), '#5d6367']); }
-      for (const q of [1, -1]) { P.push([foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q), c1], [foil(3.8, 1.1, .95, .1, .26, 0, -.36, .55, q), c1], [foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q, .124, 0, .55, .8), c2], [foil(3.8, 1.1, .95, .1, .26, 0, -.36, .55, q, .124, 0, .55, .8), c2]); for (const z of [.35, -.3]) P.push([rod([q * 2.9, -.14, .5 + z], [q * 2.95, 1.2, .92 + z], .035), c2], [rod([q * .3, .45, .95 + z], [q * .45, 1.12, .95 + z], .03), c2]); for (const [a, d] of [[[q * .4, -.35, .6], [q * 2.95, 1.18, .95]], [[q * .45, 1.1, .95], [q * 2.9, -.14, .5]]]) P.push([rod(a, d, .009), M]); P.push([foil(1.4, .85, .55, .15, 0, 0, .22, -2.8, q, .1), c1], [rod([q * .35, -.4, 1.2], [q * .85, -1.1, 1.35], .05), c2]); wheel(q * .92, -1.1, 1.35, .27); P.push([hull(spline([[-.5, .03, .05, 0], [-.2, .13, .17, .04], [.12, .15, .22, .06], [.36, .05, .08, 0]])).translate(q * .92, -1.0, 1.35), c1]); for (const [a, e] of [[.12, .2], [.3, .38], [.9, 1.0]]) P.push([foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q, .125, 0, a, e), c2]); lampAt(q * 1.5, .98, 1.5, .085); }
+      for (const q of [1, -1]) { P.push([foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q), c1], [foil(3.8, 1.1, .95, .1, .26, 0, -.36, .55, q), c1], [foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q, .124, 0, .55, .8), c2], [foil(3.8, 1.1, .95, .1, .26, 0, -.36, .55, q, .124, 0, .55, .8), c2]); for (const z of [.35, -.3]) P.push([rod([q * 2.9, -.14, .5 + z], [q * 2.95, 1.2, .92 + z], .035), c2], [rod([q * .3, .45, .95 + z], [q * .45, 1.12, .95 + z], .03), c2]); for (const [a, d] of [[[q * .4, -.35, .6], [q * 2.95, 1.18, .95]], [[q * .45, 1.1, .95], [q * 2.9, -.14, .5]]]) P.push([rod(a, d, .009), M]); P.push([foil(1.4, .85, .55, .15, 0, 0, .22, -2.8, q, .1), c1], [rod([q * .35, -.4, 1.2], [q * .85, -1.1, 1.35], .05), c2]); wheel(q * .92, -1.1, 1.35, .27); legs[legs.length - 1].parts.push([hull(spline([[-.5, .03, .05, 0], [-.2, .13, .17, .04], [.12, .15, .22, .06], [.36, .05, .08, 0]])).translate(q * .92, -1.0, 1.35), c1]); for (const [a, e] of [[.12, .2], [.3, .38], [.9, 1.0]]) P.push([foil(4.1, 1.15, 1.0, .1, .1, 0, 1.12, 1.0, q, .125, 0, a, e), c2]); lampAt(q * 1.5, .98, 1.5, .085); }
       P.push([foil(1.15, 1.05, .6, .35, 0, 0, .22, -2.75, 1, .09, 1), c2], [rod([0, .05, -2.9], [0, -.32, -3.2], .035), M]); gear = 1.4; pilot(.72, -.35, 1.05); glass.push(hull([[.0, .3, .02, .58], [.12, .24, .22, .62], [.22, .02, .02, .5]])); prop(0, 0, 2.62, 1.1, 2);
     } else if (id === 'harrow') {
       P.push([hull(spline([[-4.0, .04, .14, .2], [-2.8, .2, .3, .15], [-.8, .42, .52, .06, 2.4], [.8, .46, .56, 0, 2.5], [2.4, .42, .47, -.02, 2.6], [3.3, .36, .4, -.02], [3.55, .28, .3, -.02]])), c1], [hull(spline([[-1.2, .2, .1, -.42], [-.2, .3, .24, -.48], [.9, .3, .22, -.46], [1.6, .16, .1, -.38]])), c2]);
@@ -75,21 +75,30 @@
       for (const q of [1, -1]) { P.push([rod([q * .7, -.3, -1], [q * 1.05, -1.1, -1.05], .06), M]); wheel(q * 1.05, -1.1, -1.05, .27); } wheel(0, -1.1, 3.2, .2); P.push([rod([0, -.3, 3.1], [0, -1.1, 3.2], .05), M]); gear = 1.38;
     }
     const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .3, metalness: .15, envMapIntensity: 1.1 }), gm = new T.MeshStandardMaterial({ color: '#0d1a20', roughness: .04, metalness: .2, transparent: true, opacity: .5, envMapIntensity: 1.5 }); if (!lite && window.CarDetail) { mat.color.setScalar(.72); CarDetail.shine(mat, 'plain'); CarDetail.shine(gm, 'glass'); }
-    const mesh = new T.Mesh(merge(P), mat); mesh.castShadow = true; body.add(mesh); for (const q of glass) { const m = new T.Mesh(q, gm); m.renderOrder = 2; body.add(m); }
+    // Landing gear: each wheel hangs from its strut's upper end and folds into the body
+    const fold = legs.map(w => {
+      let A = null; for (let i = P.length - 1; i >= 0; i--) { const e = P[i][0].userData.leg; if (e && Math.hypot(e.b[0] - w.at[0], e.b[1] - w.at[1], e.b[2] - w.at[2]) < .12) { A = e.a; w.parts.push(P[i]); P.splice(i, 1); } } A = A || [w.at[0], w.at[1] + .7, w.at[2]];
+      const dx = w.at[0] - A[0], dy = A[1] - w.at[1], q = Math.sign(w.at[0]), back = !q || Math.abs(A[0]) > 1.5; if (id !== 'dragonfly' && id !== 'gull') w.parts.push([back ? box(.03, dy * .62, .3, A[0] + (q || 1) * .15, A[1] - dy * .36, A[2]) : box(.025, dy * .66, .34, A[0] + dx * .4 + q * .09, A[1] - dy * .38, A[2], 0, 0, Math.atan2(dx, dy)), c1]);
+      const m = new T.Mesh(merge(w.parts), mat), p = new T.Group(); m.geometry.translate(-A[0], -A[1], -A[2]); m.castShadow = true; p.position.set(...A); p.add(m); body.add(p); return { p, axis: back ? 'x' : 'z', to: back ? 1.6 : -q * (1.57 + Math.atan2(Math.abs(dx), dy)) };
+    });
+    const hullG = merge(P); hullG.computeBoundingBox(); const belly = Math.min(gear - .1, -hullG.boundingBox.min.y + .02);
+    const setGear = t => { const e = t * t * (3 - 2 * t); for (const l of fold) { l.p.visible = t > .03; l.p.rotation[l.axis] = l.to * (1 - e); l.p.scale.setScalar(.62 + .38 * e); } }, stand = t => belly + (gear - belly) * t * t * (3 - 2 * t);
+    const mesh = new T.Mesh(hullG, mat); mesh.castShadow = true; body.add(mesh); for (const q of glass) { const m = new T.Mesh(q, gm); m.renderOrder = 2; body.add(m); }
     const spin = [], disc = new T.MeshBasicMaterial({ color: '#20262a', transparent: true, opacity: .16, side: T.DoubleSide, depthWrite: false }), bl = new T.MeshStandardMaterial({ vertexColors: true, roughness: .4 });
     for (const [x, y, z, r, n] of props) { const p = new T.Group(), L = [[new T.ConeGeometry(.17, .42, 20).rotateX(Math.PI / 2).translate(0, 0, .16), c2]]; for (let i = 0; i < n; i++) { const q = box(.15, r * .92, .03, 0, r * .5, 0, 0, .45); L.push([q.rotateZ(i / n * 6.283), K], [box(.15, .13, .034, 0, r * .9, 0, 0, .45).rotateZ(i / n * 6.283), '#f2c21a']); } const m = new T.Mesh(merge(L), bl); p.add(m); p.position.set(x, y, z); const d = new T.Mesh(new T.CircleGeometry(r, 32), disc); d.position.set(x, y, z + .01); d.renderOrder = 3; body.add(p, d); spin.push(p); }
     const fl = []; for (const [x, y, z, r] of glow) { const m = new T.Mesh(new T.CircleGeometry(r * .92, 24).rotateY(Math.PI), new T.MeshBasicMaterial({ color: new T.Color(3.2, 1.5, .5) })); m.position.set(x, y, z + .02); body.add(m); }
     for (const [x, y, z, r] of glow.length ? glow : props.map(p => [p[0], p[1] - .1, -s.len * .42, .2])) for (const [k, l, c] of [[1, 3.2, [2.6, .9, .2]], [.6, 2.0, [1.6, 2.4, 6]]]) { const q = new T.ConeGeometry(r * k, l, 14, 1, true); q.rotateX(-Math.PI / 2); q.translate(0, 0, -l / 2); const m = new T.Mesh(q, new T.MeshBasicMaterial({ color: new T.Color(...c), transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false })); m.position.set(x, y, z); m.visible = false; m.renderOrder = 6; body.add(m); fl.push(m); }
     const nav = new T.MeshStandardMaterial({ color: '#fff', emissive: '#fff3d8', emissiveIntensity: .8 }), tail = new T.MeshStandardMaterial({ color: '#7a0d0d', emissive: '#ff1a0d', emissiveIntensity: .6 }); { const y = { gull: 1.14, dragonfly: 1.22, harrow: .12, comet: .3, javelin: -.18, peregrine: .14, manta: .1 }[id], z = { gull: .5, dragonfly: 1, harrow: .1, comet: .2, javelin: -1.2, peregrine: -.4, manta: -4.2 }[id]; for (const [q, m] of [[1, tail], [-1, nav]]) { const n = new T.Mesh(new T.SphereGeometry(.07, 10, 8), m); n.position.set(q * s.span / 2 * .99, y, z); body.add(n); } }
     if (lamps.length) body.add(new T.Mesh(merge(lamps.map(q => [q, '#fff'])), nav)); if (edge.length) { const e = new T.Mesh(merge(edge.map(q => [q, '#fff'])), new T.MeshBasicMaterial({ color: new T.Color(c2).multiplyScalar(1.7) })); body.add(e); }
-    return { g, body, under: [], wheels: [], spin, flames: fl, head: nav, tail, wr, gear, plane: id, half: s.span / 2, dispose() { g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); } };
+    return { g, body, under: [], wheels: [], spin, flames: fl, head: nav, tail, wr, gear, setGear, stand, plane: id, half: s.span / 2, dispose() { g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); } };
   }
 
   // ---- flight ----
-  const fresh = () => ({ bank: 0, pitch: 0, v: 0, tank: 1, ground: false, ra: 0, rv: 0, rh: 0, rd: 0, rt: null, cut: 0, dead: 0, on: 0, yr: 0 });
+  const CLEAN = 1.08; // gear up: 8% faster everywhere
+  const fresh = () => ({ gear: 1, gt: 1, bank: 0, pitch: 0, v: 0, tank: 1, ground: false, ra: 0, rv: 0, rh: 0, rd: 0, rt: null, cut: 0, dead: 0, on: 0, yr: 0 });
   // c: position and heading shared with cars. f: flight state. inp: {steer, lift, gas, brake, boost}
   function step(c, f, inp, s, dt) {
-    f.cut = Math.max(0, f.cut - dt);
+    f.cut = Math.max(0, f.cut - dt); f.gear = clamp(f.gear + Math.sign(f.gt - f.gear) * dt / .9, Math.min(f.gt, f.gear), Math.max(f.gt, f.gear));
     // Rolling. Hold a side to keep rolling, hold both to freeze the angle, let go to swing back level. A tap is one full roll
     { const TA = Math.PI * 2, R = f.ground ? 0 : inp.roll || 0; if (f.ground) { f.ra = f.rv = f.rh = 0; f.rt = null; }
       else if (R === 2) { f.rt = null; f.rh = 9; f.rv -= f.rv * Math.min(1, dt * 45); } else if (R) { if (R !== f.rd || !f.held) f.rh = 0; f.rd = R; f.rt = null; f.rh += dt; f.rv += (R * 7.4 - f.rv) * Math.min(1, dt * 12); }
@@ -97,13 +106,13 @@
       f.held = !!R; if (!R && f.rt === null) f.rv -= f.rv * Math.min(1, dt * 30); if (!R && f.rt !== null) { const e = f.rt - f.ra; f.rv += (clamp(e * 6, -7.4, 7.4) - f.rv) * Math.min(1, dt * 14); if (Math.abs(e) < .01 && Math.abs(f.rv) < .3) { f.ra = f.rv = 0; f.rt = 0; } } f.ra += f.rv * dt; }
     f.on = inp.boost && f.tank > .01 && !f.cut && !f.ground ? 1 : 0; if (f.on) f.tank = Math.max(0, f.tank - s.burn * dt);
     if (f.ground) {
-      const g = W.ground(c.x, c.z), want = inp.gas ? s.max : 0; f.v += (inp.gas ? 13 * (1 - f.v / (s.max * 1.1)) : -2.2) * dt - (inp.brake ? 17 : 0) * dt - (g.road ? 0 : f.v * .05) * dt; f.v = clamp(f.v, 0, s.max); f.bank += -f.bank * Math.min(1, dt * 7);
+      const g = W.ground(c.x, c.z); const up = f.gear < .95; if (up) f.v -= f.v > .3 ? 11 * dt : f.v; f.v += (inp.gas && !up ? 13 * (1 - f.v / (s.max * 1.1)) : -2.2) * dt - (inp.brake ? 17 : 0) * dt - (g.road ? 0 : f.v * .05) * dt; f.v = clamp(f.v, 0, s.max); f.bank += -f.bank * Math.min(1, dt * 7);
       f.yr += (inp.steer * clamp(f.v / 8, 0, 1) * clamp(30 / Math.max(f.v, 10), .2, 1) * .95 - f.yr) * Math.min(1, dt * 6); c.yaw += f.yr * dt; const a = 3, y1 = W.ground(c.x + Math.sin(c.yaw) * a, c.z + Math.cos(c.yaw) * a).y, y0 = W.ground(c.x - Math.sin(c.yaw) * a, c.z - Math.cos(c.yaw) * a).y, sl = Math.atan2(y1 - y0, 2 * a), rot = f.v > s.cruise * .55 && inp.lift > .1 ? .16 : 0; f.pitch += (sl + rot - f.pitch) * Math.min(1, dt * 6);
       c.vx = Math.sin(c.yaw) * f.v; c.vz = Math.cos(c.yaw) * f.v; c.vy = 0; c.x += c.vx * dt; c.z += c.vz * dt; c.y = g.y;
-      if (f.v > s.cruise * .6 && (inp.lift > .1 || f.v > s.cruise * .95) || g.y - W.ground(c.x + Math.sin(c.yaw) * 6, c.z + Math.cos(c.yaw) * 6).y > 3) { f.ground = false; f.pitch = Math.max(f.pitch, .1); c.y += .25; }
+      if (up) { c.speed = f.v; return; } if (f.v > s.cruise * .6 && (inp.lift > .1 || f.v > s.cruise * .95) || g.y - W.ground(c.x + Math.sin(c.yaw) * 6, c.z + Math.cos(c.yaw) * 6).y > 3) { f.ground = false; f.pitch = Math.max(f.pitch, .1); c.y += .25; }
       if (g.y < .35) f.dead = 1; c.speed = f.v; return;
     }
-    const tgt = f.cut ? s.cruise * .62 : f.on ? s.boost : inp.brake > .1 ? s.cruise * (1 - .42 * inp.brake) : s.cruise + (s.max - s.cruise) * inp.gas;
+    const k = 1 + (CLEAN - 1) * (1 - f.gear), tgt = k * (f.cut ? s.cruise * .62 : f.on ? s.boost : inp.brake > .1 ? s.cruise * (1 - .42 * inp.brake) : s.cruise + (s.max - s.cruise) * inp.gas);
     f.v += (tgt - f.v) * Math.min(1, dt * (f.on ? 1.5 : f.v > tgt ? .7 : .55)) - Math.sin(f.pitch) * 7 * dt; f.v = Math.max(f.v, s.cruise * .42);
     f.bank += (inp.steer * 1.22 - f.bank) * Math.min(1, dt * 3.6 * s.agile); const grip = Math.pow(s.cruise / Math.max(f.v, 20), .35) * (inp.brake > .1 ? 1.25 : 1);
     f.yr = Math.sin(f.bank) * s.turn * grip; c.yaw += f.yr * dt;
@@ -112,7 +121,7 @@
     c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.speed = f.v;
     // ground, sea, trees and buildings
     const g = W.ground(c.x, c.z), gy = Math.max(g.y, .4), h = c.y - gy; if (h < 0) {
-      const g2 = W.ground(c.x + Math.sin(c.yaw) * 5, c.z + Math.cos(c.yaw) * 5).y, sl = Math.atan2(g2 - g.y, 5), hit = Math.sin(clamp(f.pitch - sl, -1.4, 1.4)) * f.v; if (g.y < .35 || h < -3.5 || hit < -11 || Math.abs(f.bank) > .75 || Math.cos(f.ra) < .72 || sl > .5) { f.dead = 1; return; } c.y = gy; f.ground = true; f.touch = hit; f.pitch = sl; f.ra = f.rv = 0; f.rt = null; return;
+      const g2 = W.ground(c.x + Math.sin(c.yaw) * 5, c.z + Math.cos(c.yaw) * 5).y, sl = Math.atan2(g2 - g.y, 5), hit = Math.sin(clamp(f.pitch - sl, -1.4, 1.4)) * f.v; if (g.y < .35 || h < -3.5 || hit < (f.gear < .95 ? -7 : -11) || Math.abs(f.bank) > .75 || Math.cos(f.ra) < .72 || sl > .5) { f.dead = 1; return; } c.y = gy; f.ground = true; f.touch = hit; f.belly = f.gear < .95 ? 1 : 0; f.pitch = sl; f.ra = f.rv = 0; f.rt = null; return;
     }
     if (h < 26) for (const o of W.hits(c.x, c.z)) if (h < (o[3] || 9) && Math.hypot(o[0] - c.x, o[1] - c.z) < o[2] + 1.7) { f.dead = 1; return; }
   }
@@ -131,5 +140,5 @@
     add('pylon', 'Lagoon Pylons', 3, 'A tight, flat-out slalom over the atoll.', [[-430, 1010, 13], [-250, 930, 18], [-40, 1030, 13], [190, 950, 20], [420, 940, 13], [520, 1040, 16], [380, 1120, 13], [150, 1060, 20], [-70, 1120, 13], [-290, 1100, 16]], 15);
     add('sky', 'Skyline', 1, 'Climb above the clouds\u2019 shadows, then dive back to the sea.', [[640, -640, 40], [180, -860, 120], [-420, -820, 210], [-900, -480, 300], [-1080, 80, 330], [-820, 620, 240], [-260, 760, 130], [140, 480, 60], [300, 120, 34], [620, 40, 70], [900, -250, 50]], 20);
   };
-  window.Planes = { PLANES, UPS, stock, spec, rating, build, fresh, step };
+  window.Planes = { CLEAN, PLANES, UPS, stock, spec, rating, build, fresh, step };
 }

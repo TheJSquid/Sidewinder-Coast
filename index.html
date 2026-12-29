@@ -78,8 +78,8 @@ em{font-style:normal;font-weight:600;font-size:14px}em.up{color:#8ff0a4}em.dn{co
 #tags div{position:absolute;left:0;top:0;padding:2px 8px;border-radius:4px;background:rgba(9,35,41,.72);font:600 14px Barlow,sans-serif;white-space:nowrap;text-shadow:none}
 #tags div.out{background:rgba(255,75,46,.9)}
 #gate{position:absolute;left:0;top:0;padding:3px 9px;border-radius:4px;background:rgba(9,35,41,.78);border-left:4px solid var(--hot);font:600 15px Barlow,sans-serif;white-space:nowrap;text-shadow:none}#gate.out{background:var(--hot);color:#240700}
-#rollL,#rollR{display:none!important}.fly #rollL,.fly #rollR{display:grid!important;width:76px;height:52px;font-size:14px!important;line-height:1.1;text-align:center}
-#rollL{right:calc(100px + var(--r));bottom:calc(182px + var(--b))}#rollR{right:calc(14px + var(--r));bottom:calc(182px + var(--b))}
+#gearB{display:none!important;right:calc(14px + var(--r));bottom:calc(22px + var(--b))}.fly #gearB{display:grid!important;width:76px;height:52px;font-size:14px!important;line-height:1.1;text-align:center}#rollL,#rollR{display:none!important}.fly #rollL,.fly #rollR{display:grid!important;width:76px;height:52px;font-size:14px!important;line-height:1.1;text-align:center}
+#rollL{right:calc(100px + var(--r));bottom:calc(244px + var(--b))}#rollR{right:calc(14px + var(--r));bottom:calc(244px + var(--b))}.fly #gas{bottom:calc(84px + var(--b))}
 .fly #steer{width:156px;height:156px;border-radius:50%!important}.fly #steer svg{display:none}.fly #gear{font-size:22px;display:block;margin:0 0 6px}.touch .fly #gear,.fly.touch #gear{font-size:20px}
 #fps{position:fixed;right:12px;top:calc(66px + var(--t));z-index:6;font:600 14px Barlow,sans-serif;pointer-events:none;text-shadow:0 1px 3px #000}
 #msg{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);font-size:clamp(28px,min(8vw,11vh),64px);text-align:center;width:92%;white-space:pre-line}
@@ -97,7 +97,7 @@ em{font-style:normal;font-weight:600;font-size:14px}em.up{color:#8ff0a4}em.dn{co
 #hand{right:calc(100px + var(--r));bottom:calc(100px + var(--b));width:72px;height:72px}
 .touch #dash{right:auto;left:50%;transform:translateX(-50%);bottom:calc(196px + var(--b));width:176px;text-align:center}.touch #spd{font-size:58px}.touch #gear{font-size:24px}
 @media(orientation:landscape){.touch #dash{bottom:calc(18px + var(--b))}#chain{top:calc(12px + var(--t))}}
-@media(orientation:portrait){#chain{left:62%;width:160px}.touch.fly #dash{bottom:calc(248px + var(--b))}}
+@media(orientation:portrait){#chain{left:62%;width:160px}.touch.fly #dash{left:calc(10px + var(--l));transform:none;width:164px;bottom:calc(190px + var(--b))}.touch.fly.lefty #dash{left:auto;right:calc(10px + var(--r))}}
 @media(orientation:landscape) and (max-height:460px){.fly #rollL{bottom:calc(84px + var(--b));right:calc(182px + var(--r))}.fly #rollR{bottom:calc(22px + var(--b));right:calc(182px + var(--r))}}
 /* Left-handed: mirror the touch layer, then flip each button back so its label reads normally */
 .lefty #touch{transform:scaleX(-1)}.lefty #touch>div{transform:scaleX(-1)}.rflip.fly #rollL{right:calc(14px + var(--r))}.rflip.fly #rollR{right:calc(100px + var(--r))}
@@ -116,7 +116,7 @@ em{font-style:normal;font-weight:600;font-size:14px}em.up{color:#8ff0a4}em.dn{co
     <button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   </div>
   <div id="dash"><div id="tach"><i></i></div><span id="gear" class="num">1</span><span id="spd" class="num">0</span> <span id="unit">mph</span></div>
-  <div id="touch"><div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24" style="position:absolute;left:12px"><path d="m14 6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="position:absolute;right:12px"><path d="m10 6 6 6-6 6"/></svg><span id="knob"></span></div><div id="rollL">Roll left</div><div id="rollR">Roll right</div><div id="hand">Drift</div><div id="brake">Brake</div><div id="gas">Gas</div></div>
+  <div id="touch"><div id="steer" aria-label="Steer"><svg viewBox="0 0 24 24" style="position:absolute;left:12px"><path d="m14 6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" style="position:absolute;right:12px"><path d="m10 6 6 6-6 6"/></svg><span id="knob"></span></div><div id="gearB">Retract gear</div><div id="rollL">Roll left</div><div id="rollR">Roll right</div><div id="hand">Drift</div><div id="brake">Brake</div><div id="gas">Gas</div></div>
 </section>
 
 <style>
