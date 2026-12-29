@@ -33,23 +33,61 @@
       cabin: [[.09,1.01],[.25,1.34],[.4,1.43],[.53,1.4],[.725,.94]], cw: .81, tw: .6, pillar: .435, pillar2: .235, doors: 4, lamp: 'slim', tail: 'bar', paint: '#7a1020', nose: 'twin', crease: 1.3, extra: ['lip'] },
     aether: { name: 'Aether LM', kind: 'Le Mans hypercar', price: 95000, mass: 1190, kw: 600, grip: 1.32, top: 100, drive: 'RWD', wb: 2.8, front: .44,
       L: 4.74, W: 1.0, wr: .355, zf: 1.44, bot: .1, deck: [[0,.76],[.03,.86],[.2,.93],[.36,.9],[.54,.83],[.66,.77],[.8,.76],[.91,.62],[1,.38]],
-      cabin: [[.15,.9],[.34,1.03],[.5,1.09],[.6,1.06],[.82,.77]], cw: .66, tw: .44, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#ff8a1f', nose: 'duct', crease: 1.1, extra: ['fin', 'louvre', 'canards'] }
+      cabin: [[.15,.9],[.34,1.03],[.5,1.09],[.6,1.06],[.82,.77]], cw: .66, tw: .44, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#ff8a1f', nose: 'duct', crease: 1.1, extra: ['fin', 'louvre', 'canards'] },
+    sprig: { name: 'Sprig 600', kind: 'City car', price: 3000, mass: 780, kw: 62, grip: .96, top: 46, drive: 'FWD', wb: 2.06, front: .6,
+      L: 3.24, W: .77, wr: .27, zf: 1.03, bot: .2, deck: [[0,.78],[.04,.9],[.4,.9],[.68,.87],[.84,.78],[.95,.66],[1,.52]],
+      cabin: [[.03,.9],[.1,1.3],[.3,1.42],[.54,1.4],[.79,.85]], cw: .69, tw: .53, pillar: .32, lamp: 'round', tail: 'round', paint: '#8fd6c4', nose: 'bars', crease: .5 },
+    loaf: { name: 'Loaf Van', kind: 'Camper van', price: 9000, mass: 1580, kw: 130, grip: .95, top: 54, drive: 'RWD', wb: 2.7, front: .52,
+      L: 4.5, W: .94, wr: .33, zf: 1.5, bot: .24, deck: [[0,.98],[.02,1.06],[.5,1.06],[.86,1.04],[.95,.98],[1,.82]],
+      cabin: [[.008,1.06],[.03,1.8],[.3,1.94],[.7,1.92],[.93,1.03]], cw: .88, tw: .78, pillar: .66, pillar2: .36, doors: 4, lamp: 'round', tail: 'tall', paint: '#f0a35e', nose: 'bars', crease: .6, extra: ['rails'] },
+    quarry: { name: 'Quarry Baja', kind: 'Desert truck', price: 38000, mass: 1720, kw: 480, grip: 1.02, top: 70, drive: 'AWD', wb: 2.95, front: .53, offroad: 1.16,
+      L: 4.9, W: 1.02, wr: .47, zf: 1.52, bot: .44, deck: [[0,1.16],[.02,1.22],[.4,1.22],[.66,1.2],[.85,1.14],[.96,1.02],[1,.88]],
+      cabin: [[.35,1.2],[.385,1.72],[.46,1.79],[.56,1.77],[.69,1.19]], cw: .85, tw: .7, pillar: .47, lamp: 'quad', tail: 'tall', paint: '#e2452f', bed: true, nose: 'block', crease: 1.2, extra: ['bull', 'baja'] },
+    marlin: { name: 'Marlin GTC', kind: 'Grand tourer', price: 42000, mass: 1610, kw: 440, grip: 1.12, top: 90, drive: 'RWD', wb: 2.8, front: .5,
+      L: 4.74, W: .96, wr: .36, zf: 1.52, bot: .17, deck: [[0,.84],[.03,.94],[.2,.97],[.42,.92],[.62,.88],[.8,.84],[.92,.72],[1,.5]],
+      cabin: [[.07,.95],[.24,1.2],[.36,1.28],[.45,1.26],[.63,.88]], cw: .78, tw: .55, pillar: .31, lamp: 'slim', tail: 'round', paint: '#123a5e', nose: 'wide', crease: 1.15, extra: ['lip'] },
+    ohm: { name: 'Ohm E4', kind: 'Electric sedan', price: 45000, mass: 2050, kw: 560, grip: 1.12, top: 74, drive: 'AWD', ev: 1, wb: 2.95, front: .49,
+      L: 4.92, W: .96, wr: .36, zf: 1.56, bot: .17, deck: [[0,.88],[.02,.97],[.2,.98],[.5,.92],[.75,.87],[.9,.78],[1,.56]],
+      cabin: [[.06,.98],[.24,1.31],[.42,1.42],[.56,1.38],[.79,.88]], cw: .81, tw: .58, pillar: .45, pillar2: .24, doors: 4, lamp: 'blade', tail: 'blade', paint: '#e8ecef', nose: 'smooth', crease: .7 },
+    tempest: { name: 'Tempest V10', kind: 'Track supercar', price: 72000, mass: 1290, kw: 485, grip: 1.26, top: 95, drive: 'RWD', wb: 2.64, front: .42, aero: [.3, .45],
+      L: 4.5, W: 1.0, wr: .355, zf: 1.34, bot: .12, deck: [[0,.84],[.03,.93],[.18,.98],[.36,.92],[.56,.83],[.7,.8],[.83,.76],[.92,.62],[1,.42]],
+      cabin: [[.12,.93],[.34,1.08],[.47,1.14],[.56,1.12],[.83,.77]], cw: .71, tw: .48, pillar: .39, lamp: 'slim', tail: 'round', paint: '#9adf2c', nose: 'duct', crease: 1.4, extra: ['louvre', 'canards'] },
+    vesper: { name: 'Vesper TX', kind: 'Track weapon', price: 150000, mass: 960, kw: 505, grip: 1.42, top: 88, drive: 'RWD', wb: 2.62, front: .44, aero: [1.5, 2],
+      L: 4.5, W: 1.02, wr: .345, zf: 1.4, bot: .08, deck: [[0,.72],[.03,.84],[.16,.92],[.34,.86],[.5,.76],[.62,.7],[.74,.74],[.86,.68],[.94,.5],[1,.34]],
+      cabin: [[.2,.88],[.36,1.0],[.48,1.05],[.57,1.02],[.74,.74]], cw: .56, tw: .4, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#0f2b2f', nose: 'duct', crease: 1.5, extra: ['fin', 'louvre', 'canards'] },
+    zenith: { name: 'Zenith X1', kind: 'Hybrid hypercar', price: 180000, mass: 1390, kw: 890, grip: 1.35, top: 108, drive: 'AWD', wb: 2.7, front: .44, aero: [.6, .9],
+      L: 4.66, W: 1.02, wr: .36, zf: 1.4, bot: .1, deck: [[0,.8],[.03,.9],[.18,.99],[.34,.94],[.52,.84],[.66,.78],[.78,.79],[.9,.65],[1,.4]],
+      cabin: [[.14,.95],[.35,1.06],[.48,1.11],[.58,1.08],[.82,.78]], cw: .69, tw: .45, pillar: .41, lamp: 'slim', tail: 'blade', paint: '#c4122f', nose: 'duct', crease: 1.3, extra: ['louvre', 'canards'] },
+    ampere: { name: 'Ampere X', kind: 'Electric hypercar', price: 200000, mass: 1880, kw: 1250, grip: 1.34, top: 112, drive: 'AWD', ev: 1, wb: 2.78, front: .48, aero: [.4, .6],
+      L: 4.6, W: 1.01, wr: .37, zf: 1.42, bot: .11, deck: [[0,.78],[.04,.88],[.22,.94],[.42,.88],[.6,.82],[.74,.8],[.86,.74],[.94,.6],[1,.4]],
+      cabin: [[.1,.9],[.32,1.07],[.47,1.14],[.58,1.11],[.85,.75]], cw: .74, tw: .47, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#5a7dff', nose: 'smooth', crease: .8 },
+    monolith: { name: 'Monolith 16', kind: 'Top speed king', price: 240000, mass: 1960, kw: 1240, grip: 1.24, top: 124, drive: 'AWD', wb: 2.78, front: .46, aero: [.2, .4],
+      L: 4.8, W: 1.03, wr: .38, zf: 1.44, bot: .13, deck: [[0,.84],[.04,.93],[.22,1.0],[.4,.95],[.58,.88],[.72,.85],[.84,.82],[.93,.7],[1,.48]],
+      cabin: [[.08,.96],[.3,1.12],[.45,1.19],[.56,1.16],[.8,.84]], cw: .75, tw: .52, pillar: .4, lamp: 'quad', tail: 'bar', paint: '#1b1e22', nose: 'slot', crease: .9, extra: ['louvre'] }
   };
 
   const PARTS = {
-    paints: ['#ff4b2e','#c4122f','#f2c21a','#ff8a1f','#1f6f5c','#7ed957','#2457d6','#38b6d8','#6a2fb5','#ff5fa2','#f4f3ee','#9aa3a8','#4a5156','#101214'],
-    finish: [['gloss','Gloss'],['metal','Metallic'],['matte','Matte'],['pearl','Pearl'],['chrome','Chrome']],
-    livery: [['none','None'],['stripes','Twin stripes'],['side','Side sash'],['split','Two-tone'],['shard','Shards'],['race','Race number'],['fade','Fade']],
-    wheel: [['five','Five spoke'],['mesh','Mesh'],['ten','Ten spoke'],['disc','Turbine'],['steel','Steelie'],['tri','Tri blade']],
-    rims: ['#d9dde0','#33383c','#c9a227','#f4f3ee','#ff4b2e','#38b6d8','#ff5fa2'],
-    kit: [['0','Stock'],['1','Street'],['2','Widebody']],
-    spoiler: [['none','None'],['duck','Ducktail'],['wing','GT wing'],['big','Drift wing']],
-    hood: [['stock','Stock'],['scoop','Scoop'],['vent','Vented'],['carbon','Carbon']],
-    tint: [['#10181c','Smoke'],['#27454f','Light'],['#050607','Limo'],['#5a3a12','Amber']],
-    glow: [['','Off'],['#ff3fa4','Pink'],['#27d3ff','Ice'],['#8dff4f','Lime'],['#ff7a1a','Orange'],['#8f5bff','Violet']],
-    smoke: ['#f2f2f2','#ff9ac8','#9adfff','#c9f59b','#ffd08a','#c7a8ff','#55585b']
+    paints: ['#ff4b2e','#c4122f','#7a1020','#f2c21a','#ff8a1f','#c98a2b','#1f6f5c','#7ed957','#9adf2c','#2457d6','#123a5e','#38b6d8','#8fd6c4','#6a2fb5','#ff5fa2','#f4f3ee','#cfc4ae','#9aa3a8','#4a5156','#101214'],
+    finish: [['gloss','Gloss'],['metal','Metallic'],['satin','Satin'],['matte','Matte'],['pearl','Pearl'],['candy','Candy'],['flip','Color shift'],['weave','Carbon fiber'],['chrome','Chrome']],
+    livery: [['none','None'],['stripes','Twin stripes'],['offset','Offset stripe'],['side','Side sash'],['split','Two-tone'],['roof','Roof and hood'],['shard','Shards'],['race','Race number'],['gt','Endurance'],['rally','Rally'],['fade','Fade'],['flames','Flames'],['waves','Waves'],['camo','Camo'],['checker','Checkers'],['hex','Hexagons'],['zebra','Dazzle'],['bolt','Lightning']],
+    wheel: [['five','Five spoke'],['six','Split six'],['mesh','Mesh'],['ten','Ten spoke'],['snow','Snowflake'],['dish','Deep dish'],['disc','Turbine'],['fan','Turbofan'],['aero','Aero cover'],['steel','Steelie'],['tri','Tri blade']],
+    rims: ['#d9dde0','#9aa0a4','#33383c','#0f1011','#c9a227','#9c5a2c','#f4f3ee','#ff4b2e','#f2c21a','#7ed957','#38b6d8','#6a2fb5','#ff5fa2'],
+    rimsize: [['0','Small'],['1','Standard'],['2','Large']], width: [['0','Standard'],['1','Wide'],['2','Extra wide']],
+    cmp: [['street','Street'],['sport','Sport'],['slick','Slick'],['drift','Drift'],['rally','Rally'],['rain','Rain']],
+    kit: [['0','Stock'],['1','Street'],['2','Widebody'],['3','Race widebody']],
+    front: [['none','None'],['lip','Lip'],['splitter','Splitter'],['canard','Splitter and canards']],
+    diffuser: [['stock','Stock'],['sport','Sport'],['race','Race']],
+    spoiler: [['none','None'],['lip','Lip'],['duck','Ducktail'],['wing','GT wing'],['big','Drift wing'],['swan','Swan neck'],['twin','Twin deck'],['tail','Speed tail']],
+    hood: [['stock','Stock'],['scoop','Scoop'],['vent','Vented'],['carbon','Carbon'],['blower','Blower']],
+    roof: [['stock','Stock'],['carbon','Carbon'],['scoop','Scoop'],['fin','Shark fin']],
+    exhaust: [['stock','Stock'],['quad','Quad'],['center','Center exit'],['side','Side exit'],['titan','Titanium']],
+    tint: [['#10181c','Smoke'],['#27454f','Light'],['#050607','Limo'],['#5a3a12','Amber'],['#12304a','Blue'],['#3a1030','Rose']],
+    hl: [['#fff3d8','Warm'],['#eaf4ff','White'],['#9fd0ff','Ice blue'],['#ffd23a','Yellow'],['#c79bff','Violet']],
+    pl: [['white','White'],['black','Black'],['yellow','Yellow'],['blue','Blue']],
+    glow: [['','Off'],['#ff3fa4','Pink'],['#ff2a1a','Red'],['#ff7a1a','Orange'],['#ffe14f','Gold'],['#8dff4f','Lime'],['#27d3ff','Ice'],['#3b6bff','Blue'],['#8f5bff','Violet'],['#ffffff','White']],
+    smoke: ['#f2f2f2','#ff9ac8','#ff6a5a','#ffd08a','#c9f59b','#9adfff','#7aa0ff','#c7a8ff','#55585b']
   };
-  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', finish: 'gloss', livery: 'none', num: '27', plate: 'SQUID', wheel: 'five', rim: '#d9dde0', kit: 0, spoiler: 'none', hood: 'stock', tint: '#10181c', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, tyre: 0, wt: 0, ang: 0, bias: 0 });
+  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', paint3: '#101214', finish: 'gloss', livery: 'none', num: '27', plate: 'SQUID', pl: 'white', wheel: 'five', rim: '#d9dde0', cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
 
   // Join many geometries into one with vertex colours
   function merge(list) {
@@ -73,11 +111,11 @@
   function shape(sp, b) {
     const L = sp.L, kit = +b.kit, zf = sp.zf, zr = sp.zf - sp.wb, R = sp.wr * 1.13;
     const edge = z => { const q = clamp((Math.abs(z) - L / 2 + .09) / .09, 0, 1); return 1 - Math.sqrt(1 - q * q * .9); };
-    const flare = [.025, .055, .13][kit];
+    const flare = [.025, .055, .13, .15][kit];
     const ga = (z, c, s) => Math.exp(-(((z - c) / s) ** 2)), c1 = (sp.cabin[sp.cabin.length - 1][0] - .5) * L;
     return {
       fen: z => .042 * ga(z, zf, .5) + .036 * ga(z, zr, .55), mid: z => clamp(1.25 - Math.abs(z - (zf + zr) / 2) / (sp.wb * .5 - R * .55), 0, 1), run: z => clamp((L / 2 - .12 - Math.abs(z)) / .5, 0, 1), scoop: z => .034 * ga(z, (zf + zr) / 2 - .1, sp.wb * .3), bulge: z => z > c1 - .1 ? .02 * clamp((z - c1 + .1) / .3, 0, 1) * clamp((L / 2 - .1 - z) / .4, 0, 1) : 0,
-      zf, zr, R, bot: sp.bot - [0, .035, .045][kit],
+      zf, zr, R, bot: sp.bot - [0, .035, .045, .05][kit],
       deck: z => curve(sp.deck, z / L + .5, .012) - edge(z) * .035,
       wid: z => {
         const t = z / L + .5, e = Math.pow(Math.abs(t * 2 - 1), 5);
@@ -154,7 +192,7 @@
   function livery(sp, b, cv) {
     const w = cv.width, h = cv.height, x = cv.getContext('2d'), L = sp.L;
     const M = (a = 1, d = 1, e = 0, f = 0) => x.setTransform(w / L * a, 0, 0, h / VS * d, w / L * e, h / 2 + h / VS * f);
-    M(); x.fillStyle = b.paint; x.fillRect(0, -2, L, 4); x.fillStyle = b.paint2; x.strokeStyle = b.paint2;
+    M(); x.fillStyle = b.paint; x.fillRect(0, -2, L, 4); if (b.finish === 'weave') { const k = new T.Color(b.paint), n = 230, st = L / n; for (let i = 0; i < n; i++) for (let j = -90; j < 90; j++) { x.fillStyle = (i + j) % 4 < 2 ? 'rgba(6,7,8,.78)' : 'rgba(38,41,44,.62)'; x.fillRect(i * st, j * .021, st, .0212); } } x.fillStyle = b.paint2; x.strokeStyle = b.paint2;
     const sides = f => { for (const s of [1, -1]) { x.save(); x.transform(1, 0, 0, s, 0, 0); f(s); x.restore(); } };
     const poly = p => { x.beginPath(); p.forEach(([a, c], i) => i ? x.lineTo(a, c) : x.moveTo(a, c)); x.closePath(); x.fill(); };
     if (b.livery === 'stripes') { x.fillRect(0, -.36, L, .26); x.fillRect(0, .1, L, .26); }
@@ -163,10 +201,23 @@
     if (b.livery === 'shard') { let q = 7; const r = () => (q = q * 16807 % 2147483647) / 2147483647; sides(() => { for (let i = 0; i < 16; i++) { const a = r() * L * .75, c = r() * 1.5, l = .5 + r() * 1.1; x.fillStyle = i % 3 ? b.paint2 : shade(b.paint, .45); poly([[a, c], [a + l, c + .12 + r() * .2], [a + l * .3, c + .2 + r() * .22]]); } }); }
     if (b.livery === 'fade') sides(() => { for (let i = 0; i < 26; i++) for (let j = 0; j < 14; j++) { const k = 1 - i / 26, s = .13 * k; x.fillRect(i * L / 34 + (j % 2) * .06, j * .14, s, s * .8); } });
     if (b.livery === 'race') { x.fillRect(0, -.16, L, .32); sides(() => poly([[0, 1.3], [L * .5, 1.36], [L, 1.2], [L, 2], [0, 2]])); }
+    const c3 = b.paint3 || '#101214', rn = q => () => (q = q * 16807 % 2147483647) / 2147483647;
+    if (b.livery === 'offset') { x.fillRect(0, .14, L, .34); x.fillStyle = c3; x.fillRect(0, .07, L, .045); x.fillRect(0, .505, L, .045); }
+    if (b.livery === 'roof') { const a = sp.cabin[0][0] * L; sides(() => { x.beginPath(); x.moveTo(a, 0); x.lineTo(L, 0); x.lineTo(L, .5); x.lineTo(L * .8, .74); x.lineTo(a, .74); x.fill(); }); }
+    if (b.livery === 'gt') { sides(() => { poly([[0, 1.34], [L * .36, 1.36], [L * .62, 1.0], [L, .82], [L, 1.02], [L * .66, 1.16], [L * .42, 1.52], [0, 1.52]]); x.fillStyle = c3; poly([[0, 1.24], [L * .33, 1.26], [L * .6, .9], [L, .72], [L, .8], [L * .62, .97], [L * .35, 1.33], [0, 1.32]]); x.fillStyle = b.paint2; }); x.fillRect(0, -.2, L * .3, .4); }
+    if (b.livery === 'rally') { sides(() => { x.fillStyle = b.paint2; poly([[L * .02, .95], [L * .4, .95], [L * .3, 1.6], [L * .02, 1.6]]); x.fillStyle = c3; poly([[L * .42, .95], [L * .47, .95], [L * .37, 1.6], [L * .32, 1.6]]); poly([[L * .49, .95], [L * .51, .95], [L * .41, 1.6], [L * .39, 1.6]]); }); x.fillStyle = b.paint2; x.fillRect(L * .72, -.42, L * .22, .84); }
+    if (b.livery === 'flames') { const r = rn(31); for (const [c, k] of [[c3, 1.16], [b.paint2, 1], [b.paint, .52]]) { x.fillStyle = c; sides(() => { for (let i = 0; i < 9; i++) { const y = i * .19 + .06, l = (.34 + (Math.sin(i * 2.4) * .5 + .5) * .34) * L * k, h = .15 * (.7 + k * .3); x.beginPath(); x.moveTo(L, y - h); x.bezierCurveTo(L - l * .4, y - h * 1.5, L - l * .55, y + h * .7, L - l, y - h * .1); x.bezierCurveTo(L - l * .6, y + h * 1.5, L - l * .4, y + h * .1, L, y + h); x.fill(); } }); } x.fillStyle = b.paint2; }
+    if (b.livery === 'waves') { for (const [c, o, w] of [[b.paint2, 0, .13], [c3, .2, .05], [b.paint2, .34, .07]]) { x.strokeStyle = c; x.lineWidth = w; sides(() => { x.beginPath(); for (let i = 0; i <= 60; i++) { const z = L * i / 60; x.lineTo(z, .95 + o + Math.sin(z * 2.3 + .6) * .13 - z * .02); } x.stroke(); }); } x.strokeStyle = b.paint2; }
+    if (b.livery === 'camo') { const r = rn(97); for (let i = 0; i < 130; i++) { x.fillStyle = [b.paint2, c3, shade(b.paint, .62)][i % 3]; const a = r() * L, c = (r() - .5) * 3.6, w = .12 + r() * .2; x.beginPath(); for (let k = 0; k <= 10; k++) { const t = k / 10 * 6.283, q = w * (.7 + r() * .6); x.lineTo(a + Math.cos(t) * q * 1.7, c + Math.sin(t) * q * .8); } x.fill(); } }
+    if (b.livery === 'checker') { for (let i = 0; i < 40; i++) for (let j = -12; j < 12; j++) if ((i + j) % 2 === 0) { const k = clamp(1.25 - i / 17, 0, 1); if (k > .05) { const s = .15 * k; x.fillRect(i * .15 + (.15 - s) / 2, j * .15 + (.15 - s) / 2, s, s); } } }
+    if (b.livery === 'hex') { const r = rn(53), s = .1; x.lineWidth = .012; for (let i = 0; i < 40; i++) for (let j = -14; j < 15; j++) { const a = i * s * 1.5, c = j * s * 1.732 + (i % 2) * s * .866, k = 1 - i / 34; if (r() > k * .85) continue; x.fillStyle = r() < .3 ? c3 : b.paint2; x.beginPath(); for (let q = 0; q < 6; q++) x.lineTo(a + Math.cos(q * Math.PI / 3) * s * .92, c + Math.sin(q * Math.PI / 3) * s * .92); x.fill(); } }
+    if (b.livery === 'zebra') { const r = rn(71); sides(() => { for (let i = 0; i < 15; i++) { const a = i * L / 13 - .3, w = .1 + r() * .12, k = (i % 4 - 1.5) * .35; x.fillStyle = i % 5 === 2 ? c3 : b.paint2; poly([[a, 0], [a + w, 0], [a + w + k, .9], [a + w - k * .4, 2], [a - k * .4, 2], [a + k, .9]]); } }); }
+    if (b.livery === 'bolt') sides(() => { for (const [c, g] of [[c3, .035], [b.paint2, 0]]) { x.fillStyle = c; poly([[L + g, .78 - g], [L * .62, 1.05 - g], [L * .66, 1.17 - g], [L * .3, 1.2 - g], [L * .36, 1.34 - g], [-g, 1.5], [L * .28, 1.46 + g], [L * .24 - g, 1.32 + g], [L * .6 + g, 1.3 + g], [L * .55, 1.18 + g], [L + g, .92 + g]]); } });
+    x.fillStyle = b.paint2; x.strokeStyle = b.paint2;
     // number roundels, turned to read correctly on each side
-    if (b.livery === 'race' || b.livery === 'side') for (const s of [1, -1]) {
+    if (['race', 'side', 'gt', 'rally', 'checker'].includes(b.livery)) for (const s of [1, -1]) {
       x.save(); x.translate(L * .47, s * 1.2); x.scale(-s, s);
-      x.fillStyle = b.livery === 'race' ? '#fff' : b.paint2; x.beginPath(); x.arc(0, 0, .235, 0, 7); x.fill();
+      x.fillStyle = b.livery !== 'side' ? '#fff' : b.paint2; x.beginPath(); x.arc(0, 0, .235, 0, 7); x.fill();
       x.fillStyle = '#111'; x.font = 'italic 800 .32px "Barlow Condensed", Arial Narrow, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(b.num, 0, .015); x.restore();
     }
     // panel gaps
@@ -174,6 +225,7 @@
     const cz = t => t * L, d1 = cz(sp.cabin[sp.cabin.length - 1][0]) - .32, d0 = cz(sp.pillar) - .06, nose = L * .965, scut = cz(sp.cabin[sp.cabin.length - 1][0]) + .06, tail = cz(sp.cabin[0][0]) - .03;
     sides(() => { x.beginPath(); x.moveTo(d1, .9); x.lineTo(d1 + .03, 1.45); x.lineTo(d0 + .12, 1.48); x.lineTo(d0, 1.2); x.lineTo(d0, .9); x.moveTo(scut, .72); x.lineTo(nose - .1, .6); x.lineTo(nose, .45); x.lineTo(nose, 0); x.moveTo(.1, 0); x.lineTo(.1, .66); x.lineTo(Math.max(tail, .16), .68); if (sp.doors) { const e = d0 - .02, r = (sp.zf - sp.wb) + L / 2 + sp.wr * 1.2; x.moveTo(e, .9); x.lineTo(r - .18, .9); x.lineTo(r - .12, 1.12); x.lineTo(r + .12, 1.42); x.lineTo(e + .1, 1.48); } x.stroke();
       x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(d0 + .07, 1.0, .19, .035); });
+    if (b.roof === 'carbon') { x.fillStyle = '#17191b'; const a = (sp.cabin[1][0] - .01) * L, c = (sp.cabin[3][0] + .01) * L; x.fillRect(a, -.58, c - a, 1.16); }
     if (b.hood === 'carbon' || b.hood === 'vent') {
       if (b.hood === 'carbon') { x.fillStyle = '#17191b'; sides(() => poly([[scut, 0], [scut, .72], [nose - .1, .6], [nose, .45], [nose, 0]])); }
       x.fillStyle = '#08090a'; sides(() => { for (let i = 0; i < 4; i++) poly([[scut + .3 + i * .11, .2], [scut + .27 + i * .11, .46], [scut + .32 + i * .11, .46], [scut + .35 + i * .11, .2]]); });
@@ -181,9 +233,11 @@
   }
 
   function paintMat(b, map, lite) {
-    const o = { gloss: [.12, .3, 1], metal: [.72, .3, 1], matte: [.1, .72, 0], pearl: [.35, .28, 1], chrome: [1, .06, 0] }[b.finish];
+    const o = { satin: [.3, .46, .25], candy: [.62, .22, 1], flip: [.6, .24, 1], weave: [.35, .34, 1], gloss: [.12, .3, 1], metal: [.72, .3, 1], matte: [.1, .72, 0], pearl: [.35, .28, 1], chrome: [1, .06, 0] }[b.finish];
     if (lite) return new T.MeshStandardMaterial({ map, metalness: o[0] * .7, roughness: o[1], envMapIntensity: 1 });
     const m = new T.MeshPhysicalMaterial({ map, metalness: o[0], roughness: o[1], clearcoat: o[2], clearcoatRoughness: .06, envMapIntensity: 1.1 });
+    if (b.finish === 'candy') { m.sheen = .6; m.sheenColor = new T.Color(b.paint); m.sheenRoughness = .3; m.clearcoatRoughness = .02; }
+    if (b.finish === 'flip') { m.iridescence = 1; m.iridescenceIOR = 2.3; m.iridescenceThicknessRange = [260, 620]; }
     if (b.finish === 'pearl') { m.iridescence = 1; m.iridescenceIOR = 1.9; m.iridescenceThicknessRange = [180, 420]; }
  if (b.finish !== 'matte' && b.finish !== 'chrome') { m.normalMap = flakes(); m.normalScale.set(b.finish === 'gloss' ? .05 : .16, b.finish === 'gloss' ? .05 : .16); }
     return m;
@@ -192,7 +246,7 @@
 
   // ---- wheels -------------------------------------------------------------------------------
   function wheelGeo(sp, b) {
-    const R = sp.wr, W = .25 + .035 * +b.kit, r = R * .74, rim = [], h = W / 2;
+    const R = sp.wr, W = .25 + .03 * Math.min(2, +b.kit) + .03 * (+b.width || 0), r = R * [.68, .74, .8][b.rimsize ?? 1], rim = [], h = W / 2;
     const tyre = new T.LatheGeometry([[r, -h], [R * .93, -h], [R * .985, -h * .8], [R, -h * .5], [R, h * .5], [R * .985, h * .8], [R * .93, h], [r, h]].map(p => new T.Vector2(...p)), 32);
     const lip = new T.LatheGeometry([[r + .004, h + .004], [r - .018, h], [r - .035, h - .05], [r - .04, -h], [r, -h]].map(p => new T.Vector2(...p)), 32);
     rim.push([lip, b.rim]);
@@ -202,6 +256,7 @@
     if (b.wheel === 'ten') sk(10, () => [bar(.024, .035, r - .04)]);
     if (b.wheel === 'mesh') sk(9, () => [bar(.02, .03, r - .035, .025, .22), bar(.02, .03, r - .035, -.025, -.22)]);
     if (b.wheel === 'tri') sk(3, () => [bar(.13, .035, r - .04), bar(.03, .05, r - .04)]);
+    if (b.wheel === 'six') sk(6, () => [bar(.03, .035, r - .04, .03), bar(.03, .035, r - .04, -.03)]); if (b.wheel === 'snow') sk(7, () => [bar(.03, .035, r * .6), bar(.02, .03, r - .04, .02, .16), bar(.02, .03, r - .04, -.02, -.16)]); if (b.wheel === 'dish') sk(4, () => [bar(.085, .035, r - .06)]); if (b.wheel === 'fan' || b.wheel === 'aero') { rim.push([new T.CylinderGeometry(r - .02, r - .02, .02, 28).translate(0, sy, 0), b.rim]); sk(b.wheel === 'fan' ? 14 : 5, () => [box(b.wheel === 'fan' ? .012 : .06, .012, r * .4, 0, sy + .012, r * .72)]); for (let i = rim.length - (b.wheel === 'fan' ? 14 : 5); i < rim.length; i++) rim[i][1] = '#0d0e0f'; }
     if (b.wheel === 'disc') sk(16, () => [box(.045, .012, r - .06, 0, sy, r / 2 + .02, 0, 0, .5)]);
     if (b.wheel === 'steel') { const d = new T.LatheGeometry([[r - .03, sy - .02], [r * .7, sy - .05], [r * .5, sy + .01], [0, sy + .015]].map(p => new T.Vector2(...p)), 24); rim.push([d, b.rim]); sk(8, () => { const g = new T.CylinderGeometry(.022, .022, .02, 10); g.translate(0, sy - .035, r * .72); return [g]; }); for (let i = rim.length - 8; i < rim.length; i++) rim[i][1] = '#0b0b0c'; }
     const hub = new T.CylinderGeometry(.045, .055, .05, 14); hub.translate(0, sy + .005, 0); rim.push([hub, b.rim]);
@@ -261,7 +316,19 @@
     // hood scoop, spoilers
     const hz = F - L * .17;
     if (b.hood === 'scoop') { const g2 = box(.5, .13, .62, 0, S.deck(hz - .2) + .06, hz - .25), p = g2.attributes.position; for (let i = 0; i < p.count; i++) if (p.getZ(i) < hz - .3 && p.getY(i) > S.deck(hz - .2)) p.setY(i, p.getY(i) - .08); g2.computeVertexNormals(); add(g2, flat); D.push([box(.42, .075, .02, 0, S.deck(hz - .2) + .07, hz + .062), K]); }
+    const pb = (w, h, d, ...q) => HQ ? CarDetail.rbox(w, h, d, Math.min(w, h, d) * .3, ...q) : box(w, h, d, ...q), CF = '#16181a', roofY = z => { const t = z / L + .5, c = sp.cabin; for (let i = 1; i < c.length; i++) if (t <= c[i][0]) return c[i - 1][1] + (c[i][1] - c[i - 1][1]) * (t - c[i - 1][0]) / (c[i][0] - c[i - 1][0]); return c[c.length - 1][1]; };
+    if (b.hood === 'blower') { const y = S.deck(hz - .25), z = hz - .25; D.push([pb(.34, .12, .5, 0, y + .04, z), '#2a2d30'], [pb(.26, .16, .4, 0, y + .16, z), '#b9bfc3'], [pb(.4, .11, .3, 0, y + .29, z - .02), '#c4122f']); for (let i = -1; i < 2; i++) D.push([box(.09, .075, .02, i * .12, y + .295, z + .135), '#050505']); for (let i = 0; i < 6; i++) D.push([box(.27, .012, .02, 0, y + .16, z - .17 + i * .068), '#7d8488']); }
+    if (b.front === 'lip') D.push([pb(wf * 1.86, .03, .16, 0, S.bot + .045, F - .01), CF]);
+    if (b.front === 'splitter' || b.front === 'canard') { D.push([pb(wf * 2.04, .022, .34, 0, S.bot + .035, F + .03), CF]); for (const s of [1, -1]) { D.push([pb(.02, .13, .3, s * wf * 1.01, S.bot + .09, F - .0), CF], [box(.012, .16, .012, s * wf * .5, S.bot + .12, F + .13, .5), '#c9ccce']); if (b.front === 'canard') for (const q of [0, .11]) D.push([pb(.17, .012, .26, s * (S.wid(F - .3) + .03), bot + .1 + q, F - .34, .28, 0, s * .14), CF]); } }
+    if (b.diffuser !== 'stock' && b.diffuser) { const n = b.diffuser === 'race' ? 4 : 2, l = b.diffuser === 'race' ? .42 : .24; D.push([pb(wb * 1.4, .02, l, 0, S.bot + .06, -F + .02, .22), CF]); for (let i = -n; i <= n; i++) D.push([pb(.016, b.diffuser === 'race' ? .17 : .12, l, i * wb * .62 / n, S.bot + .09, -F + .02, .16), CF]); }
+    if (b.roof === 'scoop' || b.roof === 'fin') { const z = ((sp.cabin[2][0] + sp.cabin[3][0]) / 2 - .5) * L, y = roofY(z); if (b.roof === 'scoop') { add(pb(.36, .1, .44, 0, y + .06, z), flat); D.push([box(.29, .06, .02, 0, y + .07, z + .222), '#050505']); } else { const g2 = box(.02, .22, .62, 0, y + .09, z - .5), p2 = g2.attributes.position; for (let i = 0; i < p2.count; i++) if (p2.getY(i) > y + .1 && p2.getZ(i) > z - .5) { p2.setZ(i, p2.getZ(i) - .42); p2.setY(i, p2.getY(i) - .03); } g2.computeVertexNormals(); add(g2, flat); } }
     const ty = S.deck(-F + .15);
+    if (b.spoiler === 'lip') add(pb(wb * 1.7, .03, .13, 0, ty + .035, -F + .05, .25), flat);
+    if (b.spoiler === 'tail') { add(pb(wb * 1.72, .03, .5, 0, ty + .01, -F - .1, .06), flat); D.push([pb(wb * 1.74, .012, .1, 0, ty + .012, -F - .33), CF]); }
+    if (b.spoiler === 'swan' || b.spoiler === 'twin') {
+      const y = ty + .46, ww = sp.W * 1.98, z = -F + .02; D.push([pb(ww, .032, .33, 0, y, z, .15), CF]); if (b.spoiler === 'twin') D.push([pb(ww, .026, .2, 0, y + .13, z - .13, .42), CF], [pb(ww * .92, .02, .2, 0, y - .22, z + .02, .1), CF]);
+      for (const s of [1, -1]) { D.push([pb(.02, .34, .5, s * ww / 2, y + .02, z - .02), b.paint3 || CF]); if (b.spoiler === 'swan') D.push([pb(.024, y - ty + .1, .09, s * .38, (y + ty) / 2 + .04, z + .22, -.18), '#2a2d30'], [pb(.024, .07, .24, s * .38, y + .07, z + .1, .12), '#2a2d30']); else D.push([pb(.024, y - ty + .02, .2, s * .42, (y + ty) / 2, z + .05), '#2a2d30']); }
+    }
     if (b.spoiler === 'duck') { const g2 = box(wb * 1.75, .05, .3, 0, ty + .07, -F + .1, .42); add(g2, flat); }
     if (b.spoiler === 'wing' || b.spoiler === 'big') {
       const big = b.spoiler === 'big', y = ty + (big ? .46 : .3), ww = big ? sp.W * 2.05 : sp.W * 1.75, wing = box(ww, .035, big ? .36 : .27, 0, y, -F + .06, .16);
@@ -286,10 +353,10 @@
       if (sp.tail === 'tall') tail.push([box(.12, .24, .05, s * wb * .86, hb - .19, -F)]);
       if (sp.tail === 'bar') tail.push([box(wb * .8, .07, .05, s * wb * .45, hb - .14, -F)]);
     }
-    const hm = new T.MeshStandardMaterial({ color: '#fff', emissive: '#fff3d8', emissiveIntensity: .7, roughness: .2 }), tm = new T.MeshStandardMaterial({ color: '#7a0d0d', emissive: '#ff1a0d', emissiveIntensity: .35, roughness: .3 });
+    const hm = new T.MeshStandardMaterial({ color: '#fff', emissive: b.hl || '#fff3d8', emissiveIntensity: .7, roughness: .2 }), tm = new T.MeshStandardMaterial({ color: '#7a0d0d', emissive: '#ff1a0d', emissiveIntensity: .35, roughness: .3 });
     add(merge(head), hm, false); add(merge(tail), tm, false);
     if (lite !== true) { // plate
-      const pc = document.createElement('canvas'); pc.width = 256; pc.height = 64; const x = pc.getContext('2d'); x.fillStyle = '#f6f4ea'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#123'; x.fillRect(0, 0, 22, 64); x.font = '700 50px "Barlow Condensed", Arial Narrow, sans-serif'; x.textAlign = 'center'; x.fillText(b.plate, 138, 50);
+      const pc = document.createElement('canvas'); pc.width = 256; pc.height = 64; const x = pc.getContext('2d'); const [pa, pi, pb2] = { white: ['#f6f4ea', '#112233', '#112233'], black: ['#0c0d0f', '#e9ecee', '#c9a227'], yellow: ['#f3c51d', '#14161a', '#14161a'], blue: ['#163a7a', '#f4f3ee', '#f3c51d'] }[b.pl] || ['#f6f4ea', '#112233', '#112233']; x.fillStyle = pa; x.fillRect(0, 0, 256, 64); x.fillStyle = pb2; x.fillRect(0, 0, 22, 64); x.fillStyle = pi; x.font = '700 50px "Barlow Condensed", Arial Narrow, sans-serif'; x.textAlign = 'center'; x.fillText(b.plate, 138, 50);
       const pt = new T.CanvasTexture(pc); pt.colorSpace = T.SRGBColorSpace; const pg = new T.PlaneGeometry(.46, .115); pg.rotateY(Math.PI); pg.translate(0, bot + (hb - bot) * .42, -F - .021); add(pg, new T.MeshStandardMaterial({ map: pt, roughness: .5 }), false);
     }
     // wheels
