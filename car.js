@@ -6,64 +6,64 @@
   const CARS = {
     kestrel: { name: 'Kestrel GT', kind: 'Lightweight coupe', price: 0, mass: 1240, kw: 190, grip: 1.02, top: 66, drive: 'RWD', wb: 2.58, front: .53,
       L: 4.42, W: .89, wr: .33, zf: 1.33, bot: .19, deck: [[0,.82],[.03,.9],[.2,.93],[.4,.87],[.62,.83],[.72,.8],[.82,.77],[.92,.67],[1,.5]],
-      cabin: [[.08,.9],[.27,1.17],[.38,1.23],[.48,1.22],[.7,.8]], cw: .75, tw: .53, pillar: .33, lamp: 'slim', tail: 'round', paint: '#ff4b2e', nose: 'wide', crease: .9, extra: ['lip'] },
+      cabin: [[.08,.9],[.27,1.17],[.38,1.23],[.48,1.22],[.7,.8]], cw: .75, tw: .53, pillar: .33, paint: '#ff4b2e', nose: 'wide', crease: .9, extra: ['lip'] },
     pico: { name: 'Pico R', kind: 'Hot hatch', price: 8000, mass: 1120, kw: 170, grip: 1.05, top: 62, drive: 'AWD', wb: 2.48, front: .6,
       L: 3.9, W: .87, wr: .32, zf: 1.2, bot: .2, deck: [[0,.84],[.03,.93],[.4,.92],[.68,.89],[.82,.82],[.94,.71],[1,.56]],
-      cabin: [[.015,.92],[.07,1.34],[.3,1.44],[.5,1.41],[.77,.87]], cw: .77, tw: .59, pillar: .3, lamp: 'round', tail: 'tall', paint: '#f2c21a', nose: 'wide', crease: .8, extra: ['lip'] },
+      cabin: [[.015,.92],[.07,1.34],[.3,1.44],[.5,1.41],[.77,.87]], cw: .77, tw: .59, pillar: .3, paint: '#f2c21a', nose: 'wide', crease: .8, extra: ['lip'] },
     bulwark: { name: 'Bulwark 70', kind: 'V8 muscle', price: 16000, mass: 1560, kw: 300, grip: .99, top: 73, drive: 'RWD', wb: 2.78, front: .55,
       L: 4.8, W: .95, wr: .35, zf: 1.48, bot: .22, deck: [[0,.86],[.02,.95],[.25,.97],[.6,.92],[.8,.88],[.94,.83],[1,.72]],
-      cabin: [[.18,.94],[.36,1.27],[.47,1.33],[.55,1.31],[.67,.93]], cw: .79, tw: .6, pillar: .37, lamp: 'quad', tail: 'bar', paint: '#1f6f5c', nose: 'slot', crease: 1.4 },
+      cabin: [[.18,.94],[.36,1.27],[.47,1.33],[.55,1.31],[.67,.93]], cw: .79, tw: .6, pillar: .37, paint: '#1f6f5c', nose: 'slot', crease: 1.4 },
     mule: { name: 'Mule Sport', kind: 'Drift pickup', price: 22000, mass: 1680, kw: 335, grip: 1.0, top: 70, drive: 'RWD', wb: 3.0, front: .57,
       L: 5.0, W: .96, wr: .37, zf: 1.55, bot: .27, deck: [[0,1.0],[.015,1.04],[.4,1.04],[.65,1.01],[.85,.96],[.95,.88],[1,.76]],
-      cabin: [[.345,1.02],[.37,1.5],[.45,1.56],[.55,1.54],[.68,1.0]], cw: .83, tw: .66, pillar: .47, lamp: 'quad', tail: 'tall', paint: '#e9e4d6', bed: true, nose: 'block', crease: 1.1 },
+      cabin: [[.345,1.02],[.37,1.5],[.45,1.56],[.55,1.54],[.68,1.0]], cw: .83, tw: .66, pillar: .47, paint: '#e9e4d6', bed: true, nose: 'block', crease: 1.1 },
     vanta: { name: 'Vanta S', kind: 'Mid-engine supercar', price: 48000, mass: 1350, kw: 440, grip: 1.2, top: 93, drive: 'AWD', wb: 2.66, front: .43,
       L: 4.52, W: .98, wr: .35, zf: 1.36, bot: .14, deck: [[0,.82],[.03,.9],[.2,.95],[.38,.9],[.58,.84],[.7,.82],[.82,.8],[.91,.68],[1,.46]],
-      cabin: [[.1,.9],[.34,1.08],[.48,1.14],[.56,1.12],[.8,.8]], cw: .72, tw: .5, pillar: .4, lamp: 'slim', tail: 'bar', paint: '#2457d6', nose: 'duct', crease: .7, extra: ['louvre'] },
+      cabin: [[.1,.9],[.34,1.08],[.48,1.14],[.56,1.12],[.8,.8]], cw: .72, tw: .5, pillar: .4, paint: '#2457d6', nose: 'duct', crease: .7, extra: ['louvre'] },
     hayate: { name: 'Hayate 26', kind: 'Drift coupe', price: 12000, mass: 1260, kw: 235, grip: 1.03, top: 68, drive: 'RWD', wb: 2.6, front: .54,
       L: 4.46, W: .87, wr: .325, zf: 1.36, bot: .18, deck: [[0,.88],[.02,.97],[.24,.985],[.5,.94],[.64,.9],[.82,.865],[.95,.79],[1,.64]],
-      cabin: [[.19,.97],[.3,1.27],[.41,1.34],[.53,1.32],[.69,.9]], cw: .74, tw: .56, pillar: .37, lamp: 'box', tail: 'round', paint: '#f4f3ee', nose: 'bars', crease: 1.25 },
+      cabin: [[.19,.97],[.3,1.27],[.41,1.34],[.53,1.32],[.69,.9]], cw: .74, tw: .56, pillar: .37, paint: '#f4f3ee', nose: 'bars', crease: 1.25 },
     nordfell: { name: 'Nordfell Estate', kind: 'Rally wagon', price: 14000, mass: 1470, kw: 225, grip: 1.07, top: 67, drive: 'AWD', wb: 2.72, front: .57,
       L: 4.76, W: .91, wr: .34, zf: 1.42, bot: .21, deck: [[0,.9],[.015,1.0],[.4,.99],[.66,.94],[.82,.88],[.95,.79],[1,.64]],
-      cabin: [[.012,.99],[.055,1.35],[.3,1.47],[.52,1.44],[.72,.94]], cw: .79, tw: .61, pillar: .44, pillar2: .24, doors: 4, lamp: 'box', tail: 'tall', paint: '#38b6d8', nose: 'bars', crease: 1, extra: ['rails', 'lip'] },
+      cabin: [[.012,.99],[.055,1.35],[.3,1.47],[.52,1.44],[.72,.94]], cw: .79, tw: .61, pillar: .44, pillar2: .24, doors: 4, paint: '#38b6d8', nose: 'bars', crease: 1, extra: ['rails', 'lip'] },
     ridgeback: { name: 'Ridgeback 4x4', kind: 'Off-road SUV', price: 26000, mass: 1920, kw: 300, grip: .97, top: 62, drive: 'AWD', wb: 2.72, front: .54,
       L: 4.5, W: .97, wr: .42, zf: 1.4, bot: .36, deck: [[0,1.12],[.012,1.2],[.4,1.2],[.66,1.18],[.86,1.14],[.965,1.07],[1,.93]],
-      cabin: [[.012,1.19],[.035,1.72],[.3,1.82],[.53,1.8],[.645,1.19]], cw: .86, tw: .74, pillar: .43, pillar2: .23, doors: 4, lamp: 'round', tail: 'tall', paint: '#c98a2b', nose: 'block', crease: .8, extra: ['rack', 'spare', 'bull', 'snorkel'] },
+      cabin: [[.012,1.19],[.035,1.72],[.3,1.82],[.53,1.8],[.645,1.19]], cw: .86, tw: .74, pillar: .43, pillar2: .23, doors: 4, paint: '#c98a2b', nose: 'block', crease: .8, extra: ['rack', 'spare', 'bull', 'snorkel'] },
     cinder: { name: 'Cinder RS', kind: 'Super sedan', price: 34000, mass: 1690, kw: 410, grip: 1.1, top: 84, drive: 'AWD', wb: 2.86, front: .54,
       L: 4.88, W: .95, wr: .36, zf: 1.48, bot: .18, deck: [[0,.92],[.02,1.01],[.18,1.03],[.45,.98],[.7,.93],[.84,.88],[.94,.77],[1,.6]],
-      cabin: [[.09,1.01],[.25,1.34],[.4,1.43],[.53,1.4],[.725,.94]], cw: .81, tw: .6, pillar: .435, pillar2: .235, doors: 4, lamp: 'slim', tail: 'bar', paint: '#7a1020', nose: 'twin', crease: 1.3, extra: ['lip'] },
+      cabin: [[.09,1.01],[.25,1.34],[.4,1.43],[.53,1.4],[.725,.94]], cw: .81, tw: .6, pillar: .435, pillar2: .235, doors: 4, paint: '#7a1020', nose: 'twin', crease: 1.3, extra: ['lip'] },
     aether: { name: 'Aether LM', kind: 'Le Mans hypercar', price: 95000, mass: 1190, kw: 600, grip: 1.32, top: 100, drive: 'RWD', wb: 2.8, front: .44,
       L: 4.74, W: 1.0, wr: .355, zf: 1.44, bot: .1, deck: [[0,.76],[.03,.86],[.2,.93],[.36,.9],[.54,.83],[.66,.77],[.8,.76],[.91,.62],[1,.38]],
-      cabin: [[.15,.9],[.34,1.03],[.5,1.09],[.6,1.06],[.82,.77]], cw: .66, tw: .44, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#ff8a1f', nose: 'duct', crease: 1.1, extra: ['fin', 'louvre', 'canards'] },
+      cabin: [[.15,.9],[.34,1.03],[.5,1.09],[.6,1.06],[.82,.77]], cw: .66, tw: .44, pillar: .42, paint: '#ff8a1f', nose: 'duct', crease: 1.1, extra: ['fin', 'louvre', 'canards'] },
     sprig: { name: 'Sprig 600', kind: 'City car', price: 3000, mass: 780, kw: 62, grip: .96, top: 46, drive: 'FWD', wb: 2.06, front: .6,
       L: 3.24, W: .77, wr: .27, zf: 1.03, bot: .2, deck: [[0,.78],[.04,.9],[.4,.9],[.68,.87],[.84,.78],[.95,.66],[1,.52]],
-      cabin: [[.03,.9],[.1,1.3],[.3,1.42],[.54,1.4],[.79,.85]], cw: .69, tw: .53, pillar: .32, lamp: 'round', tail: 'round', paint: '#8fd6c4', nose: 'bars', crease: .5 },
+      cabin: [[.03,.9],[.1,1.3],[.3,1.42],[.54,1.4],[.79,.85]], cw: .69, tw: .53, pillar: .32, paint: '#8fd6c4', nose: 'bars', crease: .5 },
     loaf: { name: 'Loaf Van', kind: 'Camper van', price: 9000, mass: 1580, kw: 130, grip: .95, top: 54, drive: 'RWD', wb: 2.7, front: .52,
       L: 4.5, W: .94, wr: .33, zf: 1.5, bot: .24, deck: [[0,.98],[.02,1.06],[.5,1.06],[.86,1.04],[.95,.98],[1,.82]],
-      cabin: [[.008,1.06],[.03,1.8],[.3,1.94],[.7,1.92],[.93,1.03]], cw: .88, tw: .78, pillar: .66, pillar2: .36, doors: 4, lamp: 'round', tail: 'tall', paint: '#f0a35e', nose: 'bars', crease: .6, extra: ['rails'] },
+      cabin: [[.008,1.06],[.03,1.8],[.3,1.94],[.7,1.92],[.93,1.03]], cw: .88, tw: .78, pillar: .66, pillar2: .36, doors: 4, paint: '#f0a35e', nose: 'bars', crease: .6, extra: ['rails'] },
     quarry: { name: 'Quarry Baja', kind: 'Desert truck', price: 38000, mass: 1720, kw: 480, grip: 1.02, top: 70, drive: 'AWD', wb: 2.95, front: .53, offroad: 1.16,
       L: 4.9, W: 1.02, wr: .47, zf: 1.52, bot: .44, deck: [[0,1.16],[.02,1.22],[.4,1.22],[.66,1.2],[.85,1.14],[.96,1.02],[1,.88]],
-      cabin: [[.35,1.2],[.385,1.72],[.46,1.79],[.56,1.77],[.69,1.19]], cw: .85, tw: .7, pillar: .47, lamp: 'quad', tail: 'tall', paint: '#e2452f', bed: true, nose: 'block', crease: 1.2, extra: ['bull', 'baja'] },
+      cabin: [[.35,1.2],[.385,1.72],[.46,1.79],[.56,1.77],[.69,1.19]], cw: .85, tw: .7, pillar: .47, paint: '#e2452f', bed: true, nose: 'block', crease: 1.2, extra: ['bull', 'baja'] },
     marlin: { name: 'Marlin GTC', kind: 'Grand tourer', price: 42000, mass: 1610, kw: 440, grip: 1.12, top: 90, drive: 'RWD', wb: 2.8, front: .5,
       L: 4.74, W: .96, wr: .36, zf: 1.52, bot: .17, deck: [[0,.84],[.03,.94],[.2,.97],[.42,.92],[.62,.88],[.8,.84],[.92,.72],[1,.5]],
-      cabin: [[.07,.95],[.24,1.2],[.36,1.28],[.45,1.26],[.63,.88]], cw: .78, tw: .55, pillar: .31, lamp: 'slim', tail: 'round', paint: '#123a5e', nose: 'wide', crease: 1.15, extra: ['lip'] },
+      cabin: [[.07,.95],[.24,1.2],[.36,1.28],[.45,1.26],[.63,.88]], cw: .78, tw: .55, pillar: .31, paint: '#123a5e', nose: 'wide', crease: 1.15, extra: ['lip'] },
     ohm: { name: 'Ohm E4', kind: 'Electric sedan', price: 45000, mass: 2050, kw: 560, grip: 1.12, top: 74, drive: 'AWD', ev: 1, wb: 2.95, front: .49,
       L: 4.92, W: .96, wr: .36, zf: 1.56, bot: .17, deck: [[0,.88],[.02,.97],[.2,.98],[.5,.92],[.75,.87],[.9,.78],[1,.56]],
-      cabin: [[.06,.98],[.24,1.31],[.42,1.42],[.56,1.38],[.79,.88]], cw: .81, tw: .58, pillar: .45, pillar2: .24, doors: 4, lamp: 'blade', tail: 'blade', paint: '#e8ecef', nose: 'smooth', crease: .7 },
+      cabin: [[.06,.98],[.24,1.31],[.42,1.42],[.56,1.38],[.79,.88]], cw: .81, tw: .58, pillar: .45, pillar2: .24, doors: 4, paint: '#e8ecef', nose: 'smooth', crease: .7 },
     tempest: { name: 'Tempest V10', kind: 'Track supercar', price: 72000, mass: 1290, kw: 485, grip: 1.26, top: 95, drive: 'RWD', wb: 2.64, front: .42, aero: [.3, .45],
       L: 4.5, W: 1.0, wr: .355, zf: 1.34, bot: .12, deck: [[0,.84],[.03,.93],[.18,.98],[.36,.92],[.56,.83],[.7,.8],[.83,.76],[.92,.62],[1,.42]],
-      cabin: [[.12,.93],[.34,1.08],[.47,1.14],[.56,1.12],[.83,.77]], cw: .71, tw: .48, pillar: .39, lamp: 'slim', tail: 'round', paint: '#9adf2c', nose: 'duct', crease: 1.4, extra: ['louvre', 'canards'] },
+      cabin: [[.12,.93],[.34,1.08],[.47,1.14],[.56,1.12],[.83,.77]], cw: .71, tw: .48, pillar: .39, paint: '#9adf2c', nose: 'duct', crease: 1.4, extra: ['louvre', 'canards'] },
     vesper: { name: 'Vesper TX', kind: 'Track weapon', price: 150000, mass: 960, kw: 505, grip: 1.42, top: 88, drive: 'RWD', wb: 2.62, front: .44, aero: [1.5, 2],
       L: 4.5, W: 1.02, wr: .345, zf: 1.4, bot: .08, deck: [[0,.72],[.03,.84],[.16,.92],[.34,.86],[.5,.76],[.62,.7],[.74,.74],[.86,.68],[.94,.5],[1,.34]],
-      cabin: [[.2,.88],[.36,1.0],[.48,1.05],[.57,1.02],[.74,.74]], cw: .56, tw: .4, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#0f2b2f', nose: 'duct', crease: 1.5, extra: ['fin', 'louvre', 'canards'] },
+      cabin: [[.2,.88],[.36,1.0],[.48,1.05],[.57,1.02],[.74,.74]], cw: .56, tw: .4, pillar: .42, paint: '#0f2b2f', nose: 'duct', crease: 1.5, extra: ['fin', 'louvre', 'canards'] },
     zenith: { name: 'Zenith X1', kind: 'Hybrid hypercar', price: 180000, mass: 1390, kw: 890, grip: 1.35, top: 108, drive: 'AWD', wb: 2.7, front: .44, aero: [.6, .9],
       L: 4.66, W: 1.02, wr: .36, zf: 1.4, bot: .1, deck: [[0,.8],[.03,.9],[.18,.99],[.34,.94],[.52,.84],[.66,.78],[.78,.79],[.9,.65],[1,.4]],
-      cabin: [[.14,.95],[.35,1.06],[.48,1.11],[.58,1.08],[.82,.78]], cw: .69, tw: .45, pillar: .41, lamp: 'slim', tail: 'blade', paint: '#c4122f', nose: 'duct', crease: 1.3, extra: ['louvre', 'canards'] },
+      cabin: [[.14,.95],[.35,1.06],[.48,1.11],[.58,1.08],[.82,.78]], cw: .69, tw: .45, pillar: .41, paint: '#c4122f', nose: 'duct', crease: 1.3, extra: ['louvre', 'canards'] },
     ampere: { name: 'Ampere X', kind: 'Electric hypercar', price: 200000, mass: 1880, kw: 1250, grip: 1.34, top: 112, drive: 'AWD', ev: 1, wb: 2.78, front: .48, aero: [.4, .6],
       L: 4.6, W: 1.01, wr: .37, zf: 1.42, bot: .11, deck: [[0,.78],[.04,.88],[.22,.94],[.42,.88],[.6,.82],[.74,.8],[.86,.74],[.94,.6],[1,.4]],
-      cabin: [[.1,.9],[.32,1.07],[.47,1.14],[.58,1.11],[.85,.75]], cw: .74, tw: .47, pillar: .42, lamp: 'blade', tail: 'blade', paint: '#5a7dff', nose: 'smooth', crease: .8 },
+      cabin: [[.1,.9],[.32,1.07],[.47,1.14],[.58,1.11],[.85,.75]], cw: .74, tw: .47, pillar: .42, paint: '#5a7dff', nose: 'smooth', crease: .8 },
     monolith: { name: 'Monolith 16', kind: 'Top speed king', price: 240000, mass: 1960, kw: 1240, grip: 1.24, top: 124, drive: 'AWD', wb: 2.78, front: .46, aero: [.2, .4],
       L: 4.8, W: 1.03, wr: .38, zf: 1.44, bot: .13, deck: [[0,.84],[.04,.93],[.22,1.0],[.4,.95],[.58,.88],[.72,.85],[.84,.82],[.93,.7],[1,.48]],
-      cabin: [[.08,.96],[.3,1.12],[.45,1.19],[.56,1.16],[.8,.84]], cw: .75, tw: .52, pillar: .4, lamp: 'quad', tail: 'bar', paint: '#1b1e22', nose: 'slot', crease: .9, extra: ['louvre'] }
+      cabin: [[.08,.96],[.3,1.12],[.45,1.19],[.56,1.16],[.8,.84]], cw: .75, tw: .52, pillar: .4, paint: '#1b1e22', nose: 'slot', crease: .9, extra: ['louvre'] }
   };
 
   const PARTS = {
@@ -87,7 +87,7 @@
     glow: [['','Off'],['#ff3fa4','Pink'],['#ff2a1a','Red'],['#ff7a1a','Orange'],['#ffe14f','Gold'],['#8dff4f','Lime'],['#27d3ff','Ice'],['#3b6bff','Blue'],['#8f5bff','Violet'],['#ffffff','White']],
     smoke: ['#f2f2f2','#ff9ac8','#ff6a5a','#ffd08a','#c9f59b','#9adfff','#7aa0ff','#c7a8ff','#55585b']
   };
-  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', paint3: '#101214', finish: 'gloss', livery: 'none', num: '27', plate: 'SQUID', pl: 'white', wheel: 'five', rim: '#d9dde0', cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
+  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', paint3: '#101214', finish: 'gloss', livery: 'none', num: '27', plate: 'SQUID', pl: 'white', ...CarStyle.stockWheel(id), cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
 
   // Join many geometries into one with vertex colours
   function merge(list) {
@@ -192,7 +192,7 @@
   function livery(sp, b, cv) {
     const w = cv.width, h = cv.height, x = cv.getContext('2d'), L = sp.L;
     const M = (a = 1, d = 1, e = 0, f = 0) => x.setTransform(w / L * a, 0, 0, h / VS * d, w / L * e, h / 2 + h / VS * f);
-    M(); x.fillStyle = b.paint; x.fillRect(0, -2, L, 4); if (b.finish === 'weave') { const k = new T.Color(b.paint), n = 230, st = L / n; for (let i = 0; i < n; i++) for (let j = -90; j < 90; j++) { x.fillStyle = (i + j) % 4 < 2 ? 'rgba(6,7,8,.78)' : 'rgba(38,41,44,.62)'; x.fillRect(i * st, j * .021, st, .0212); } } x.fillStyle = b.paint2; x.strokeStyle = b.paint2;
+    M(); x.fillStyle = b.paint; x.fillRect(0, -2, L, 4); if (b.finish === 'weave') { const k = new T.Color(b.paint), n = 230, st = L / n; for (let i = 0; i < n; i++) for (let j = -90; j < 90; j++) { x.fillStyle = (i + j) % 4 < 2 ? 'rgba(6,7,8,.78)' : 'rgba(38,41,44,.62)'; x.fillRect(i * st, j * .021, st, .0212); } } CarStyle.trim(sp, x, shape(sp, b), L, shade); x.fillStyle = b.paint2; x.strokeStyle = b.paint2;
     const sides = f => { for (const s of [1, -1]) { x.save(); x.transform(1, 0, 0, s, 0, 0); f(s); x.restore(); } };
     const poly = p => { x.beginPath(); p.forEach(([a, c], i) => i ? x.lineTo(a, c) : x.moveTo(a, c)); x.closePath(); x.fill(); };
     if (b.livery === 'stripes') { x.fillRect(0, -.36, L, .26); x.fillRect(0, .1, L, .26); }
@@ -282,7 +282,7 @@
     const flat = lite ? paint.clone() : paint.clone(); flat.map = null; flat.color.set(b.paint);
     const HQ = !lite, { g: bg, caps, S, ho, hc } = bodyGeo(sp, b, HQ), L = sp.L, F = L / 2, wf = S.wid(F), wb = S.wid(-F), hf = S.deck(F), hb = S.deck(-F), bot = S.bot + .14, botF = HQ ? S.bot + .05 : bot;
     // plan-view curve: the nose and tail wrap around toward the corners, and everything bolted on follows
-    const boxy = sp.lamp === 'quad', f0 = Math.max(S.zf + S.R + .02, F - .62), r0 = Math.min(S.zr - S.R - .02, -F + .5), swp = boxy ? .1 : .19, rake = boxy ? .04 : .07, ym = botF + (hf - botF) * .3;
+    const boxy = sp.st.boxy, f0 = Math.max(S.zf + S.R + .02, F - .62), r0 = Math.min(S.zr - S.R - .02, -F + .5), swp = boxy ? .1 : .19, rake = boxy ? .04 : .07, ym = botF + (hf - botF) * .3;
     const bend = (x, y, z) => { if (!HQ) return 0; if (z > f0) { let q = clamp((z - f0) / (F - f0), 0, 1); q = q * q * (3 - 2 * q); return -q * (swp * Math.pow(Math.min(1.1, Math.abs(x) / sp.W), 2.3) + rake * clamp((y - ym) / (hf - ym + .01), 0, 1.2) + .05 * clamp((botF + .1 - y) / .1, 0, 1)); } if (z < r0) { let q = clamp((r0 - z) / (r0 + F), 0, 1); q = q * q * (3 - 2 * q); return q * (.17 * Math.pow(Math.min(1.1, Math.abs(x) / sp.W), 2.4) + .05 * clamp((ym - y) / .25, 0, 1)); } return 0; };
     const warp = geo => { if (geo.userData.bent) return geo; geo.userData.bent = 1; const p = geo.attributes.position, n = geo.attributes.normal, e = .004; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (z <= f0 && z >= r0) continue; const g0 = bend(x, y, z), gx = (bend(x + e, y, z) - bend(x - e, y, z)) / (2 * e), gy = (bend(x, y + e, z) - bend(x, y - e, z)) / (2 * e), gz = (bend(x, y, z + e) - bend(x, y, z - e)) / (2 * e), a = n.getZ(i) / Math.max(.3, 1 + gz), nx = n.getX(i) - gx * a, ny = n.getY(i) - gy * a, l = Math.hypot(nx, ny, a) || 1; p.setZ(i, z + g0); n.setXYZ(i, nx / l, ny / l, a / l); } return geo; };
     const add = (geo, mat, sh = true) => { if (HQ) warp(geo); const m = new T.Mesh(geo, mat); m.castShadow = sh; m.receiveShadow = false; body.add(m); return m; };
@@ -293,12 +293,14 @@
       const K = CarDetail.mats(); add(cg, [K.liner, K.none], false); const top = S.deck((ho + hc) / 2) + .01, tub = new T.BoxGeometry(sp.W * 1.24, top - .47, hc - ho + .08); tub.translate(0, (top + .47) / 2, (ho + hc) / 2); add(tub, K.liner, false);
     }
 
+    if (sp.st.top && b.livery === 'none' && b.roof !== 'carbon') { const m = flat.clone(); m.color.set(sp.st.top); if (HQ) { m.color.multiplyScalar(.8); CarDetail.shine(m); } cabin.material = [m, glass]; }
+
     // dark trim: underbody, arches, grille, bumpers, skirts
     const D = [], K = '#0d0e10', C2 = '#1b1d20';
     D.push([box(sp.W * 1.42, .3, L * .93, 0, S.bot + .17, 0), K]);
     for (const z of [S.zf, S.zr]) { const lo = sp.wr - .05, hi = Math.min(sp.wr + .37, S.deck(z + .4) - .07, S.deck(z - .4) - .07); D.push([box(sp.W * 1.5, hi - lo, .8, 0, (hi + lo) / 2, z), K]); }
     if (!HQ) D.push([box(wf * 1.3, Math.max(.1, (hf - bot) * .34), .05, 0, bot + (hf - bot) * .24, F - .005), K]);
-    if (!HQ && sp.lamp !== 'slim') D.push([box(wf * (sp.lamp === 'quad' ? 1.72 : 1.0), .15, .05, 0, hf - .13, F - .008), K]);
+    if (!HQ && sp.st.boxy) D.push([box(wf * 1.72, .15, .05, 0, hf - .13, F - .008), K]);
     D.push([box(wb * 1.5, .15, .06, 0, bot + .04, -F + .005), K]);
     if (kit) {
       D.push([box(wf * 1.9, .025, .34, 0, S.bot + .03, F - .06), C2]);
@@ -342,17 +344,9 @@
     const head = [], tail = [], round = (r, x, y, z) => { const c = new T.CylinderGeometry(r, r, .04, 20); c.rotateX(Math.PI / 2); c.translate(x, y, z); return [c]; };
     const fit = HQ && CarDetail.fit({ sp, b, S, L, F, wf, wb, hf, hb, bot, botF, add, flat, body });
     if (fit) { head.push(...fit.head); tail.push(...fit.tail); if (fit.amber.length) add(merge(fit.amber), new T.MeshStandardMaterial({ color: '#c96a08', emissive: '#ff8a10', emissiveIntensity: .5, roughness: .3 }), false); }
-    else for (const s of [1, -1]) {
-      if (sp.lamp === 'slim') head.push([box(.36, .06, .06, s * wf * .72, hf - .1, F - .012, 0, 0, s * .16)], [box(.05, .13, .05, s * wf * .5, hf - .13, F - .01)]);
-      if (sp.lamp === 'box') head.push([box(.34, .12, .05, s * wf * .72, hf - .13, F)]);
-      if (sp.lamp === 'blade') head.push([box(.4, .03, .06, s * wf * .66, hf - .04, F - .02, 0, 0, s * .22)]);
-      if (sp.tail === 'blade') tail.push([box(wb * .9, .03, .05, s * wb * .45, hb - .12, -F)]);
-      if (sp.lamp === 'round') head.push(round(.1, s * wf * .72, hf - .12, F));
-      if (sp.lamp === 'quad') head.push(round(.066, s * wf * .76, hf - .13, F + .012), round(.066, s * wf * .56, hf - .13, F + .012));
-      if (sp.tail === 'round') tail.push(round(.075, s * wb * .74, hb - .15, -F), round(.062, s * wb * .5, hb - .15, -F));
-      if (sp.tail === 'tall') tail.push([box(.12, .24, .05, s * wb * .86, hb - .19, -F)]);
-      if (sp.tail === 'bar') tail.push([box(wb * .8, .07, .05, s * wb * .45, hb - .14, -F)]);
-    }
+    else { const q = CarStyle.lights({ sp, S, F, wf, wb, hf, hb, hq: false }), E = []; head.push(...q.head.map(g => [g])); tail.push(...q.tail.map(g => [g])); E.push(...q.dark.map(g => [g, K]), ...q.chrome.map(g => [g, '#b9bfc3']), ...q.amber.map(g => [g, '#e07a10'])); if (q.painted.length) add(merge(q.painted.map(g => [g, '#fff'])), flat, false);
+      CarStyle.sides({ sp, S, F, hq: false }, (k, g, c) => k === 'painted' ? add(g, flat, false) : E.push([g, c])); if (E.length) add(merge(E), M.dark, false); }
+    if (!head.length) head.push([box(.01, .01, .01, 0, hf - .2, F - .1)]);
     const hm = new T.MeshStandardMaterial({ color: '#fff', emissive: b.hl || '#fff3d8', emissiveIntensity: .7, roughness: .2 }), tm = new T.MeshStandardMaterial({ color: '#7a0d0d', emissive: '#ff1a0d', emissiveIntensity: .35, roughness: .3 });
     add(merge(head), hm, false); add(merge(tail), tm, false);
     if (lite !== true) { // plate
