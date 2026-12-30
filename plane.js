@@ -140,5 +140,5 @@
     add('pylon', 'Lagoon Pylons', 3, 'A tight, flat-out slalom over the atoll.', [[-430, 1010, 13], [-250, 930, 18], [-40, 1030, 13], [190, 950, 20], [420, 940, 13], [520, 1040, 16], [380, 1120, 13], [150, 1060, 20], [-70, 1120, 13], [-290, 1100, 16]], 15);
     add('sky', 'Skyline', 1, 'Climb above the clouds\u2019 shadows, then dive back to the sea.', [[640, -640, 40], [180, -860, 120], [-420, -820, 210], [-900, -480, 300], [-1080, 80, 330], [-820, 620, 240], [-260, 760, 130], [140, 480, 60], [300, 120, 34], [620, 40, 70], [900, -250, 50]], 20);
   };
-  window.Planes = { CLEAN, PLANES, UPS, stock, spec, rating, build, fresh, step };
+  window.Planes = { shape: { hull, spline, cyl, rod }, CLEAN, PLANES, UPS, stock, spec, rating, build, fresh, step };
 }

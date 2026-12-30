@@ -58,6 +58,10 @@
     zenith: { name: 'Zenith X1', kind: 'Hybrid hypercar', price: 180000, mass: 1390, kw: 890, grip: 1.35, top: 108, drive: 'AWD', wb: 2.7, front: .44, aero: [.6, .9],
       L: 4.66, W: 1.02, wr: .36, zf: 1.4, bot: .1, deck: [[0,.8],[.03,.9],[.18,.99],[.34,.94],[.52,.84],[.66,.78],[.78,.79],[.9,.65],[1,.4]],
       cabin: [[.14,.95],[.35,1.06],[.48,1.11],[.58,1.08],[.82,.78]], cw: .69, tw: .45, pillar: .41, paint: '#c4122f', nose: 'duct', crease: 1.3, extra: ['louvre', 'canards'] },
+    // The joke car: glued to the road, and holds a drift flat out
+    deel: { name: 'Deel D90', kind: 'Pocket rocket', price: 5000, mass: 290, kw: 470, grip: 3, top: 101, drive: 'AWD', wb: 1.18, front: .52, offroad: 1.5, wet: 1.25, glue: 1, tiny: 1,
+      L: 1.9, W: .55, wr: .19, zf: .5, bot: .2, deck: [[0,.55],[.1,.7],[.3,.8],[.5,.82],[.7,.8],[.9,.7],[1,.5]],
+      cabin: [[.1,.8],[.3,1.2],[.5,1.3],[.7,1.2],[.9,.75]], cw: .42, tw: .3, pillar: .4, paint: '#38b6d8', nose: 'smile', crease: .4 },
     ampere: { name: 'Ampere X', kind: 'Electric hypercar', price: 200000, mass: 1880, kw: 1250, grip: 1.34, top: 112, drive: 'AWD', ev: 1, wb: 2.78, front: .48, aero: [.4, .6],
       L: 4.6, W: 1.01, wr: .37, zf: 1.42, bot: .11, deck: [[0,.78],[.04,.88],[.22,.94],[.42,.88],[.6,.82],[.74,.8],[.86,.74],[.94,.6],[1,.4]],
       cabin: [[.1,.9],[.32,1.07],[.47,1.14],[.58,1.11],[.85,.75]], cw: .74, tw: .47, pillar: .42, paint: '#5a7dff', nose: 'smooth', crease: .8 },
@@ -87,7 +91,7 @@
     glow: [['','Off'],['#ff3fa4','Pink'],['#ff2a1a','Red'],['#ff7a1a','Orange'],['#ffe14f','Gold'],['#8dff4f','Lime'],['#27d3ff','Ice'],['#3b6bff','Blue'],['#8f5bff','Violet'],['#ffffff','White']],
     smoke: ['#f2f2f2','#ff9ac8','#ff6a5a','#ffd08a','#c9f59b','#9adfff','#7aa0ff','#c7a8ff','#55585b']
   };
-  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', paint3: '#101214', finish: 'gloss', livery: 'none', num: '27', plate: 'SQUID', pl: 'white', ...CarStyle.stockWheel(id), cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
+  const stockBuild = id => ({ paint: CARS[id].paint, paint2: '#f4f3ee', paint3: '#101214', finish: 'gloss', livery: 'none', num: CARS[id].tiny ? '90' : '27', plate: 'SQUID', pl: 'white', ...CarStyle.stockWheel(id), cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
 
   // Join many geometries into one with vertex colours
   function merge(list) {
@@ -274,7 +278,7 @@
   }
 
   function build(id, b, lite) {
-    mats();
+    mats(); if (CARS[id].tiny) return Tiny.build(CARS[id], b, lite, { merge, box, glowTex, M, paintMat });
     const sp = CARS[id], g = new T.Group(), body = new T.Group(), kit = +b.kit; g.add(body);
     const cv = document.createElement('canvas'); cv.width = lite ? 512 : 2048; cv.height = lite ? 512 : 2048; livery(sp, b, cv);
     const map = new T.CanvasTexture(cv); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
