@@ -12,6 +12,7 @@
   try { adopt(JSON.parse(localStorage.getItem(KEY))); } catch (e) { }
   if (!save.opt.v) { save.opt.v = 2; save.opt.grade = 'natural'; }
   if (save.opt.v < 3) { save.opt.v = 3; for (const k in save.builds) if (CARS[k] && save.builds[k].wheel === 'five' && save.builds[k].rim === '#d9dde0') { const q = Cars.stockBuild(k); save.builds[k].wheel = q.wheel; save.builds[k].rim = q.rim; } } // cars got their own stock wheels // realistic color is the new default
+  { const d = save.builds.deel; if (d && d.paint === '#38b6d8' && d.paint2 === '#f4f3ee') { const q = Cars.stockBuild('deel'); for (const k of ['paint', 'paint2', 'paint3', 'finish', 'rim']) d[k] = q[k]; } } // the Deel's new look comes with new colors
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { } };
   window.claude?.hot?.snapshot(() => ({ save }));
   const buildOf = id => save.builds[id] = { ...Cars.stockBuild(id), ...save.builds[id] };
