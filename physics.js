@@ -167,6 +167,7 @@
     const cs = Math.cos(c.steer), sn = Math.sin(c.steer);
     let ax = (FxR + FxF * cs - FyF * sn) / h.m, ay = (FyR + FyF * cs + FxF * sn) / h.m;
     const roll = .12 + env.drag * (inp.gas > .1 ? 1 : 1.6) + (inp.gas < .05 && !rev ? .7 : 0);
+    if (h.glue && !rev && inp.gas > .1 && inp.brake < .1 && vf > -1) ax += inp.gas * 44 * clamp((h.vtop - vf) / 14, 0, 1); // rocket launch, no wheelspin
     ax -= clamp(vf, -1, 1) * roll + vf * Math.abs(vf) * .00035;
     ay -= vl * .02;
     let rd = (h.a * FyF * cs - h.b * FyR) / h.Iz;
@@ -198,9 +199,9 @@
           c.dir = q < -.5 && !idle && sp > 9 ? turn : 0; c.hold = 0;
         } else {
           c.latch = Math.min(1, c.latch + dt * 5);
-          const aim = (.46 + .24 * clamp(q, -1, 1) + h.lock * .16 + h.bias * .1 + (inp.hand ? .2 : 0)) * fade;
-          const side = c.dir * mu * G * (.5 + .42 * clamp(q, -1, 1)) * (.35 + .65 * Math.min(1, mag / .3));
-          const pull = h.glue && inp.gas > .3 && inp.brake < .1 ? clamp((h.vtop * .98 - sp) * 1.5, -4, 12) * inp.gas : inp.gas * Math.min(h.P / (h.m * Math.max(sp, 9)), 9) * .72 - mu * G * (.36 * Math.min(mag, .9) + (inp.hand ? .22 : 0) + inp.brake * .5) - (idle ? 1.5 : 0) - env.drag;
+          const aim = (.46 + .24 * clamp(q, -1, 1) + h.lock * .16 + h.bias * .1 + (inp.hand ? .2 : 0)) * fade * (h.glue ? 1.4 : 1);
+          const side = c.dir * mu * G * (.5 + .42 * clamp(q, -1, 1)) * (.35 + .65 * Math.min(1, mag / .3)) * (h.glue ? .72 : 1);
+          const pull = h.glue && inp.gas > .3 && inp.brake < .1 ? clamp((h.vtop * .98 - sp) * 1.5, -4, 34) * inp.gas : inp.gas * Math.min(h.P / (h.m * Math.max(sp, 9)), 9) * .72 - mu * G * (.36 * Math.min(mag, .9) + (inp.hand ? .22 : 0) + inp.brake * .5) - (idle ? 1.5 : 0) - env.drag;
           const cb = Math.cos(beta), sb = Math.sin(beta), w = c.latch;
           ax += (pull * cb - side * sb - ax) * w; ay += (pull * sb + side * cb - ay) * w;
           const rWant = side / Math.max(sp, 6) + 3.4 * (beta + c.dir * aim);

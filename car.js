@@ -59,7 +59,7 @@
       L: 4.66, W: 1.02, wr: .36, zf: 1.4, bot: .1, deck: [[0,.8],[.03,.9],[.18,.99],[.34,.94],[.52,.84],[.66,.78],[.78,.79],[.9,.65],[1,.4]],
       cabin: [[.14,.95],[.35,1.06],[.48,1.11],[.58,1.08],[.82,.78]], cw: .69, tw: .45, pillar: .41, paint: '#c4122f', nose: 'duct', crease: 1.3, extra: ['louvre', 'canards'] },
     // The joke car: glued to the road, and holds a drift flat out
-    deel: { name: 'Deel D90', kind: 'Pocket rocket', price: 5000, mass: 290, kw: 470, grip: 3, top: 101, drive: 'AWD', wb: 1.18, front: .52, offroad: 1.5, wet: 1.25, glue: 1, tiny: 1,
+    deel: { name: 'Deel D90', kind: 'Pocket rocket', price: 5000, mass: 290, kw: 900, grip: 1.55, top: 143, drive: 'AWD', wb: 1.18, front: .52, offroad: 1.5, wet: 1.25, glue: 1, tiny: 1,
       L: 1.9, W: .55, wr: .19, zf: .5, bot: .2, deck: [[0,.55],[.1,.7],[.3,.8],[.5,.82],[.7,.8],[.9,.7],[1,.5]],
       cabin: [[.1,.8],[.3,1.2],[.5,1.3],[.7,1.2],[.9,.75]], cw: .42, tw: .3, pillar: .4, paint: '#38b6d8', nose: 'smile', crease: .4 },
     ampere: { name: 'Ampere X', kind: 'Electric hypercar', price: 200000, mass: 1880, kw: 1250, grip: 1.34, top: 112, drive: 'AWD', ev: 1, wb: 2.78, front: .48, aero: [.4, .6],
