@@ -11,7 +11,7 @@
   // ---- everything from other players is checked before use ----
   const num = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d, hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
   const text = (v, n) => typeof v === 'string' ? v.replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, n) : '';
-  const LOOKS = ['finish', 'livery', 'wheel', 'rimsize', 'width', 'kit', 'front', 'diffuser', 'spoiler', 'hood', 'roof', 'exhaust', 'tint', 'hl', 'pl', 'glow'];
+  const LOOKS = ['finish', 'livery', 'wheel', 'rimsize', 'width', 'kit', 'front', 'diffuser', 'spoiler', 'hood', 'roof', 'exhaust', 'tint', 'hl', 'pl', 'glow', 'skin'];
   function cleanBuild(car, b) {
     const P = Cars.PARTS, s = Cars.stockBuild(car); if (!b || typeof b !== 'object') return s; const pick = (k, l) => { if (l.some(e => String(e[0]) === String(b[k]))) s[k] = ['kit', 'rimsize', 'width'].includes(k) ? +b[k] : b[k]; };
     for (const k of ['paint', 'paint2', 'paint3', 'rim', 'cal', 'smoke']) s[k] = hex(b[k], s[k]); for (const k of LOOKS) pick(k, P[k]);

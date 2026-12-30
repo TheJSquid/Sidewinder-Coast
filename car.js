@@ -87,11 +87,12 @@
     exhaust: [['stock','Stock'],['quad','Quad'],['center','Center exit'],['side','Side exit'],['titan','Titanium']],
     tint: [['#10181c','Smoke'],['#27454f','Light'],['#050607','Limo'],['#5a3a12','Amber'],['#12304a','Blue'],['#3a1030','Rose']],
     hl: [['#fff3d8','Warm'],['#eaf4ff','White'],['#9fd0ff','Ice blue'],['#ffd23a','Yellow'],['#c79bff','Violet']],
+    skin: [['toy','Plastic toy'],['bubble','Googly bubble']],
     pl: [['white','White'],['black','Black'],['yellow','Yellow'],['blue','Blue']],
     glow: [['','Off'],['#ff3fa4','Pink'],['#ff2a1a','Red'],['#ff7a1a','Orange'],['#ffe14f','Gold'],['#8dff4f','Lime'],['#27d3ff','Ice'],['#3b6bff','Blue'],['#8f5bff','Violet'],['#ffffff','White']],
     smoke: ['#f2f2f2','#ff9ac8','#ff6a5a','#ffd08a','#c9f59b','#9adfff','#7aa0ff','#c7a8ff','#55585b']
   };
-  const stockBuild = id => ({ paint: CARS[id].paint, paint2: CARS[id].tiny ? '#6a2fb5' : '#f4f3ee', paint3: CARS[id].tiny ? '#ff8a1f' : '#101214', finish: CARS[id].tiny ? 'satin' : 'gloss', livery: 'none', num: CARS[id].tiny ? '90' : '27', plate: 'SQUID', pl: 'white', ...CarStyle.stockWheel(id), cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
+  const stockBuild = id => ({ paint: CARS[id].paint, paint2: CARS[id].tiny ? '#6a2fb5' : '#f4f3ee', paint3: CARS[id].tiny ? '#ff8a1f' : '#101214', finish: CARS[id].tiny ? 'satin' : 'gloss', skin: 'toy', livery: 'none', num: CARS[id].tiny ? '90' : '27', plate: 'SQUID', pl: 'white', ...CarStyle.stockWheel(id), cal: '#ff4b2e', rimsize: 1, width: 0, cmp: 'street', kit: 0, front: 'none', diffuser: 'stock', spoiler: 'none', hood: 'stock', roof: 'stock', exhaust: 'stock', tint: '#10181c', hl: '#fff3d8', glow: '', smoke: '#f2f2f2', ride: 0, camber: 0, eng: 0, asp: 'na', drv: '', tyre: 0, wt: 0, ang: 0, trn: 0, brk: 0, sus: 0, bias: 0, tpF: 30, tpR: 30, fd: 0, toe: 0, arbF: 0, arbR: 0, spr: 0, damp: 0, aeF: 50, aeR: 50, bb: 0, bp: 0, dif: 0, split: 0 });
 
   // Join many geometries into one with vertex colours
   function merge(list) {
@@ -278,7 +279,7 @@
   }
 
   function build(id, b, lite) {
-    mats(); if (CARS[id].tiny) return Tiny.build(CARS[id], b, lite, { merge, box, glowTex, M, paintMat });
+    mats(); if (CARS[id].tiny) return (b.skin === 'bubble' ? TinyBubble : Tiny).build(CARS[id], b, lite, { merge, box, glowTex, M, paintMat });
     const sp = CARS[id], g = new T.Group(), body = new T.Group(), kit = +b.kit; g.add(body);
     const cv = document.createElement('canvas'); cv.width = lite ? 512 : 2048; cv.height = lite ? 512 : 2048; livery(sp, b, cv);
     const map = new T.CanvasTexture(cv); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
