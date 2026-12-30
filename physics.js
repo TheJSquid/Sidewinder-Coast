@@ -36,9 +36,9 @@
     const fd = V('fd') / 10, vtop = spec.top * Math.pow(pw, .3) * (1 - drag) * (fd > 0 ? 1 - .14 * fd : 1 - .035 * fd);
     return {
       m, P: spec.kw * 1000 * pw, mu, vtop, drive, lock: .6 + .09 * V('ang') + (b.cmp === 'drift' ? .03 : 0),
-      a: spec.wb * (1 - spec.front), b: spec.wb * spec.front, wb: spec.wb, Iz: m * spec.wb * spec.wb * .3,
+      a: spec.wb * (1 - spec.front), b: spec.wb * spec.front, wb: spec.wb, Iz: m * spec.wb * spec.wb * (spec.glue ? 1.6 : .3), glue: !!spec.glue,
       bias: clamp(V('bias') / 100 + arb * .35 + (pF - pR) * 2.2 + C[4] + V('toe') * .02 + V('bb') * -.012, -1.4, 1.4),
-      gF: pF / ((pF + pR) / 2), gR: pR / ((pF + pR) / 2), df: (aF + aR) * .000021, dfb: (aF - aR) * .06, wet: C[1], off: (spec.offroad || 1) * C[2] * (1 + .1 * soft - .07 * stiff - .1 * low + .02 * sus),
+      gF: pF / ((pF + pR) / 2), gR: pR / ((pF + pR) / 2), df: (aF + aR) * .000021, dfb: (aF - aR) * .06, wet: C[1] * (spec.wet || 1), off: (spec.offroad || 1) * C[2] * (1 + .1 * soft - .07 * stiff - .1 * low + .02 * sus),
       accel: 1 + (fd > 0 ? .16 : .2) * fd, shift: .16 * (1 - .24 * V('trn')) , ev: !!spec.ev, asp, brk: (1 + .09 * V('brk')) * (1 + V('bp') * .02), bbF: 1 + V('bb') * .025, bbR: 1 - V('bb') * .035,
       dif: V('dif') / 10, split: clamp(.64 + V('split') * .03, .34, .94), quick: 1 + .035 * stiff * 5 + .03 * (V('arbF') + V('arbR')) / 10 * 3 + .05 * sus + V('toe') * .015, settle: 1 + V('damp') * .05 + .08 * sus, land: clamp(1 - .05 * V('damp') - .12 * sus, .3, 1.6), stiff, roll: clamp(1 - stiff * .45 - (V('arbF') + V('arbR')) * .02 - sus * .1, .25, 1.7)
     };
@@ -92,13 +92,14 @@
     if (c.spin && !c.auto && !inp.hand) {
       const full = Math.atan2(vl, vf), m = Math.abs(full), d = -Math.sign(full) || 1;
       c.spin = 0; c.handT = 0; c.hold = 0; c.dir = 0; c.latch = 0;
-      if (m > 1.2) c.bite = 1;
+      if (h.glue && m > .6) { c.r = 0; c.steer = 0; vf = sp * .96; vl = 0; } // instant grip: leaves in whatever direction it points
+      else if (m > 1.2) c.bite = 1;
       else if (inp.gas > .3 && m > .22 && inp.steer * d > -.3) { c.dir = d; c.latch = 1; }
       else c.r *= .3;
     }
     if (c.spin) {
       const d = c.spin, full = Math.atan2(vl, vf), st = c.auto ? d : Math.abs(inp.steer) < .12 ? 0 : inp.steer, muG = h.mu * gA * G;
-      const keep = inp.gas > .5 && sp < 8 ? 0 : muG * (.08 + .2 * Math.abs(Math.sin(full))) - inp.gas * 1.5;
+      const keep = h.glue && inp.gas > .3 ? -4 * clamp(h.vtop * .95 - sp, 0, 2) : inp.gas > .5 && sp < 8 ? 0 : muG * (.08 + .2 * Math.abs(Math.sin(full))) - inp.gas * 1.5;
       const v2 = Math.max(0, sp - keep * dt), turn = st * muG * .3 / Math.max(sp, 6);
       let rate = st * (3.1 + h.lock);
       if (!st) { const q = Math.PI / 2, off = full - Math.round(full / q) * q; rate = Math.abs(off) < .24 ? off * 5 : 0; } // settle onto a clean 90, 180 or 270
@@ -199,7 +200,7 @@
           c.latch = Math.min(1, c.latch + dt * 5);
           const aim = (.46 + .24 * clamp(q, -1, 1) + h.lock * .16 + h.bias * .1 + (inp.hand ? .2 : 0)) * fade;
           const side = c.dir * mu * G * (.5 + .42 * clamp(q, -1, 1)) * (.35 + .65 * Math.min(1, mag / .3));
-          const pull = inp.gas * Math.min(h.P / (h.m * Math.max(sp, 9)), 9) * .72 - mu * G * (.36 * Math.min(mag, .9) + (inp.hand ? .22 : 0) + inp.brake * .5) - (idle ? 1.5 : 0) - env.drag;
+          const pull = h.glue && inp.gas > .3 && inp.brake < .1 ? clamp((h.vtop * .98 - sp) * 1.5, -4, 12) * inp.gas : inp.gas * Math.min(h.P / (h.m * Math.max(sp, 9)), 9) * .72 - mu * G * (.36 * Math.min(mag, .9) + (inp.hand ? .22 : 0) + inp.brake * .5) - (idle ? 1.5 : 0) - env.drag;
           const cb = Math.cos(beta), sb = Math.sin(beta), w = c.latch;
           ax += (pull * cb - side * sb - ax) * w; ay += (pull * sb + side * cb - ay) * w;
           const rWant = side / Math.max(sp, 6) + 3.4 * (beta + c.dir * aim);
